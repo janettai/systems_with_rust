@@ -332,7 +332,7 @@ Even better, `items.iter().map(transform).collect::<Vec<_>>()` usually sizes the
 
 **Use `#[repr(C)]` when layout is a contract**, and order fields from largest to smallest alignment so it doesn't waste space. When layout isn't a contract, let the compiler choose.
 
-**Measure instead of guessing.** A test like `assert_eq!(size_of::<Message>(), 16);` turns an accidental size increase into a failing build. We'll use exactly this for `rkv`'s hot structs.
+**Measure instead of guessing.** A test like `assert_eq!(size_of::<Message>(), 16);` turns an accidental size increase into a failing build. `rkv` does exactly this for the entry its index stores once per key (the `loc_is_16_bytes` test in `code/rkv/src/engine.rs`).
 
 ## 11. Exercises
 

@@ -1,6 +1,6 @@
 # Book Plan: Systems Programming and Engineering from First Principles in Rust
 
-Status: **first full draft complete (2026-11-29)**: 22 chapters + appendices A–D, all code tested (`cargo test --workspace`: 43 passing). Next step: a revision pass (read-through for consistency, re-run every chapter's numbers on one quiet machine).
+Status: **first full draft complete; published at https://janettai.github.io/systems_with_rust/ (2026-11-29)**. 22 chapters + appendices A–D, all code tested (`cargo test --workspace`: 45 passing). Revision pass: consistency read-through done (2026-11-29: commands, identifiers, paths, cross-references, stale `rkv` output in ch17, section-7 structure in ch9/14/18, two unkept forward promises now backed by tests, landing page). Next: re-run every chapter's numbers on one quiet machine (ch18's `kill_test` first, since group commit is now the default), then an outside reader.
 
 ## 1. Positioning
 

@@ -89,7 +89,7 @@ Here's an honest estimate from the measurements in this book:
 
 | Path | Effect of `io_uring` |
 |---|---|
-| durable writes | about 8 ms per group commit, dominated by the drive flush (chapter 22's profile). `io_uring` can submit the write and the fsync together (`IOSQE_IO_LINK`), saving microseconds out of milliseconds. |
+| durable writes | about 8 ms per write under group commit, two drive flushes of about 4 ms each (chapters 21 and 22). `io_uring` can submit the write and the fsync together (`IOSQE_IO_LINK`), saving microseconds out of milliseconds. |
 | cached `GET`s | about 16 µs per round trip for one client (61,867/s, chapter 21), mostly network stack, locks and handoffs. Saving a few hundred nanoseconds per `pread` is real, but second-order. |
 | networking | batching `recv`/`send` across many connections cuts system calls the way pipelining does. This is where high-connection-count servers gain most. |
 

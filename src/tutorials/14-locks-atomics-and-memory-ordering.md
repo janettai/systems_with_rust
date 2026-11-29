@@ -92,7 +92,7 @@ Release / Acquire: flag seen with stale data 0 times in 50000000 rounds
 
 The M5 is an ARM processor, and ARM's memory model allows exactly this reordering. Yet in 150 million rounds across three runs, the `Relaxed` version never showed it. That's the trap. The *language* says `Relaxed` here is wrong (nothing orders the data store before the flag store, as seen by another thread), and the compiler and CPU are allowed to exploit that. Whether they do depends on the chip, its microarchitecture, the compiler version, what else the program is doing, and the phase of the moon. A test that passes 150 million times proves nothing about the next CPU or the next build. **You can't test memory ordering by running code.** You need a tool that explores what's *permitted*, not just what happened.
 
-## 7. What the Compiler Proved
+### A lock-free queue, checked by `loom`
 
 Here is a lock-free queue for exactly one producer thread and one consumer thread: the classic structure for handing work from one thread to another (an audio callback, a network thread feeding a parser) without locks:
 
@@ -125,6 +125,8 @@ Causality violation: Concurrent write accesses to `UnsafeCell`.
 ```
 
 `loom` found an execution where the consumer saw the new `tail` and read the slot while the producer's write to it wasn't yet ordered before the read: exactly the stale read that 150 million native rounds never showed.
+
+## 7. What the Compiler Proved
 
 **Proved by the compiler:**
 

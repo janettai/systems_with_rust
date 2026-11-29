@@ -376,7 +376,7 @@ Writers can't queue during a sync, but they pile up on the engine lock. When the
 
 **Read without the writers' lock.** `get` and `scan` take `&self`, and positioned reads (`read_exact_at`) don't move a file cursor, so readers could share an `RwLock`, or skip locking entirely with an index that supports concurrent readers. The profile says the engine mutex is the next bottleneck for read-heavy loads (exercise 1).
 
-**Batch the network side too.** Each response is one `write` system call. With pipelining (chapter 12), a connection can collect all the responses that are ready and send them with one write, the same idea as group commit applied to sockets.
+**Batch the network side too.** Each response is one `write` system call. When a client pipelines requests, sending several before reading any response (chapter 12's framing allows it), a connection can collect all the responses that are ready and send them with one write, the same idea as group commit applied to sockets.
 
 **Bound the batch.** Under extreme load, a batch could grow to megabytes, and the leader's `write` with it. Real databases cap the batch size, and let the leader wait a few microseconds for more writers when the queue is almost empty (`commit_delay` in PostgreSQL).
 
@@ -393,7 +393,7 @@ Writers can't queue during a sync, but they pile up on the engine lock. When the
 
 ## 11. Exercises
 
-1. Change `SharedEngine` to `Arc<RwLock<Engine>>` so `GET`s can run in parallel. Measure 64-client `GET` throughput. Then profile again: what's the next bottleneck?
+1. Change `SharedEngine` to `Arc<RwLock<Store>>` so `GET`s can run in parallel. Measure 64-client `GET` throughput. Then profile again: what's the next bottleneck?
 2. Add a batch-size limit (say, 1 MiB) to group commit. Which `Break It` property must you preserve when a writer finds the batch full?
 3. Implement PostgreSQL's `commit_delay`: when the leader finds fewer than K writes queued, it sleeps for D µs before writing. Plot throughput and p50 latency at 4 and 64 clients for several values of D. When does waiting help?
 4. Run `write_during_sync.rs` on a Linux machine with a real disk (not a VM), on ext4 and on XFS. How do the p99s compare with the VM's 3 ms? Run `group_inproc` with the first group commit design from section 9 there. Does it still plateau?

@@ -215,7 +215,7 @@ See the Book, chapter 13.2.
 | `Box<T>` | one owner, value on the heap | 2 |
 | `Rc<T>` | many owners, one thread | 3 |
 | `Arc<T>` | many owners, many threads (atomic count) | 13 |
-| `Cell<T>`, `RefCell<T>` | mutation through `&`, one thread | 3, 21 |
+| `Cell<T>`, `RefCell<T>` | mutation through `&`, one thread | 16 |
 | `Mutex<T>`, `RwLock<T>` | mutation through `&`, many threads | 14 |
 | `AtomicU64` etc. | lock-free counters and flags | 14 |
 

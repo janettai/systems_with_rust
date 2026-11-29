@@ -81,7 +81,13 @@ Chapter 13's rules, applied to futures. At the `.await`, the task might be suspe
 
 ## 5. Build and Run
 
-`rkv`'s async server is about 100 lines. The shared request handler is the same one the blocking server uses:
+`rkv`'s async server is about 100 lines. The listings below are the code as it stands at the end of the book, so they contain three things later chapters add. Read past them for now:
+
+- `info!`, `warn!`, `info_span!` and `.instrument(span)` are structured logging from the `tracing` crate (chapter 22). Read each as a log line.
+- `metrics` counts connections and requests (chapter 22).
+- `respond` decodes one request body, calls `handle`, encodes the reply and records metrics. `may_sync` decides whether that runs inline or on the blocking pool (section 6, and chapter 21).
+
+The shared request handler is the same one the blocking server uses:
 
 ```rust,ignore
 {{#include ../../code/rkv/src/server.rs:handle}}
@@ -106,10 +112,10 @@ $ target/release/rkv set lang rust
 $ target/release/rkv get lang
 rust
 $ cargo test -q --release -p rkv --test e2e
-test result: ok. 8 passed; 0 failed
+test result: ok. 11 passed; 0 failed
 ```
 
-The end-to-end tests (chapter 20 looks at them closely) run both servers through basic operations, 16 concurrent clients, pipelined requests, malformed and oversized frames, `kill -9` crashes, and `SIGTERM`.
+The end-to-end tests run both servers through basic operations, 16 concurrent clients, pipelined requests, malformed and oversized frames, `kill -9` crashes, and `SIGTERM`. (Three of the 11 come from chapter 22: the sorted engine, engine detection, and the metrics endpoint.)
 
 ## 6. What the Machine Did
 
@@ -131,11 +137,12 @@ $ target/release/rkv set lang rust;  target/release/rkv get lang
 rust
 $ sleep 30 | nc 127.0.0.1 7878 &          # an idle client, connected
 $ kill -TERM <rkv pid>
-shutdown requested
-shut down cleanly: Metrics { connections: 3, requests: 2, errors: 0 }
+INFO rkv: shutdown requested
+INFO rkv::server: stopped accepting; draining connections open=1
+INFO rkv: shut down cleanly metrics=Metrics { connections: 3, requests: 2, errors: 0 }
 ```
 
-The server exited 96 ms after `SIGTERM`, with an idle client still connected: the `watch` channel told that connection to stop at its `select!`, and it did. A connection in the middle of a request would have finished the request and sent the reply first. One that took too long would have been aborted when `shutdown_grace` expired.
+(Timestamps trimmed.) The server exited 27 ms after `SIGTERM`, with an idle client still connected: the `watch` channel told that connection to stop at its `select!`, and it did. A connection in the middle of a request would have finished the request and sent the reply first. One that took too long would have been aborted when `shutdown_grace` expired.
 
 ## 7. What the Compiler Proved
 
@@ -143,7 +150,7 @@ The server exited 96 ms after `SIGTERM`, with an idle client still connected: th
 
 - **Tasks are safe to move between threads.** Every future passed to `tokio::spawn` is checked for `Send`, down to the values alive at each `.await` (section 4).
 - **Blocking closures own their data.** `spawn_blocking` requires `'static`, which is exactly what caught the raw-pointer bug in `async_conn`.
-- **Shared state is synchronized.** The engine is an `Arc<Mutex<Engine>>`; nothing reaches it without the lock.
+- **Shared state is synchronized.** The engine is a `SharedEngine`, an `Arc<Mutex<Store>>`; nothing reaches it without the lock.
 
 **Not proved: still your job.**
 

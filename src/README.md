@@ -15,7 +15,7 @@ The recurring questions are: Which bytes exist? Who owns this resource? What can
 
 You should know basic Rust: ownership and borrowing, structs and enums, traits and generics, `Result` and `?`, modules, and Cargo. Most of *The Rust Programming Language* is enough; Appendix A summarizes the subset this book relies on. No systems background is assumed.
 
-Examples target Linux first, with macOS notes in each chapter. You need a recent stable Rust toolchain (the exact version is pinned in `code/rust-toolchain.toml`). Useful observation tools include `strace` on Linux (`dtruss` on macOS), `lsof`, `ss`, `nc`, `hyperfine`, and `perf` or Instruments.
+The measurements in this book were made on macOS (an Apple M5 laptop), and each chapter notes where Linux behaves differently; the container, `systemd` and `io_uring` experiments ran on Linux in a VM. Everything builds and runs on both. You need a recent stable Rust toolchain (the exact version is pinned in `code/rust-toolchain.toml`). Useful observation tools include `strace` on Linux (`dtruss` on macOS), `lsof`, `ss`, `nc`, `hyperfine`, and `perf` or Instruments.
 
 ## Companion code
 
@@ -41,25 +41,27 @@ Or build static HTML into `book/` with `mdbook build`. `SUMMARY.md` defines chap
                  framed binary protocol over TCP
  clients ───────────────────────────────────────────┐
                                                     v
-                                     ┌───────────────────────────┐
+                                     ┌────────────────────────────┐
                                      │  rkv server (async, Tokio) │
                                      │  graceful shutdown, limits │
-                                     └─────────────┬─────────────┘
+                                     │  group commit              │
+                                     └─────────────┬──────────────┘
                      tracing + metrics             │
                    <───────────────────────────────┤
                                                    v
-                                ┌──────────────────────────────────┐
-                                │ storage engine                    │
-                                │  WAL -> Bitcask log + index       │
-                                │  -> sorted segments + compaction  │
-                                │  crash recovery                   │
-                                └──────────────────────────────────┘
+                         one storage engine, chosen at startup:
+                ┌──────────────────────────┐  ┌──────────────────────────┐
+                │ Bitcask                  │  │ sorted (LSM)             │
+                │  append-only log         │  │  WAL + memtable          │
+                │  + in-memory index       │  │  + sorted segments       │
+                └──────────────────────────┘  └──────────────────────────┘
+                     both: checksums, crash recovery, compaction
 ```
 
 `rkv` accepts `GET`, `SET`, `DELETE`, and `SCAN`, serves many clients concurrently, survives `kill -9` and torn writes, applies backpressure, shuts down cleanly, and reports what it is doing. It stays small enough that every descriptor, copy, lock, and fsync can be located in the code.
 
 ## The path
 
-Chapters 1–5 establish the machine model and the Rust tools for describing it: memory layout, ownership as resource management, borrowed buffers, and errors at the system boundary. Chapters 6–8 cover files, buffered I/O, processes, pipes, and signals. Chapters 9–10 cross into `unsafe` code and C. Chapters 11–12 turn TCP byte streams into a typed protocol. Chapters 13–17 go from threads and atomics through a hand-built event loop and async runtime to Tokio. Chapters 18–19 add durability and a log-structured storage engine. Chapters 20–22 test, profile, and ship the finished system.
+Chapters 1–5 establish the machine model and the Rust tools for describing it: memory layout, ownership as resource management, borrowed buffers, and errors at the system boundary. Chapters 6–8 cover files, buffered I/O, processes, pipes, and signals. Chapters 9–10 cross into `unsafe` code and C. Chapters 11–12 turn TCP byte streams into a typed protocol. Chapters 13–17 go from threads and atomics through a hand-built event loop and async runtime to Tokio. Chapters 18–19 add durability and a log-structured storage engine. Chapters 20–22 test, profile, and ship the finished system. The appendices refresh the Rust the book uses, replicate `rkv` across machines, measure `io_uring`, and suggest what to read next.
 
 Do the experiments. A stalled client, a forgotten pipe end, a one-byte buffer, a cancelled future, or a truncated log record teaches more than another page of API definitions.

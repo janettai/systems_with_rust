@@ -139,7 +139,7 @@ Each native result has a mechanical explanation, and none of them is guaranteed:
 
 The `alias` case needs one more idea. Miri checks the aliasing rules with a model called **Stacked Borrows** (an alternative, Tree Borrows, is enabled with `-Zmiri-tree-borrows`). Every reference gets a tag, and each memory location keeps a stack of tags allowed to access it. Creating `b` from the raw pointer pushes `b`'s tag and *removes* `a`'s, because a new `&mut` asserts exclusivity. Using `a` afterward finds its tag gone, and Miri reports exactly that. The rule to remember: **creating a `&mut` invalidates every other reference to the same memory**, even if the old one is never used "at the same time".
 
-## 7. What the Compiler Proved
+### Building something real: a ring buffer
 
 Now the useful part: building something real with `unsafe`. A fixed-capacity FIFO queue that stores items inline with no heap allocation, using `MaybeUninit` slots so that empty slots don't need a dummy value:
 
@@ -170,11 +170,13 @@ test result: ok. 3 passed; 0 failed
 
 Passing under Miri is a much stronger statement than passing natively. Natively, a test only shows the output was right. Under Miri, it shows that no step along the way read uninitialized memory, used freed memory, or broke the aliasing rules.
 
+## 7. What the Compiler Proved
+
 **Proved by the compiler:**
 
 - **Everything outside the `unsafe` blocks** is still fully checked: types, borrows, lifetimes. `peek`'s returned reference is tied to `&self` exactly as in safe code.
 - **`unsafe` operations are marked.** You can't dereference a raw pointer or call `assume_init_read` by accident; every place a promise is made is visible and searchable.
-- **With the workspace lints from chapter 1** (`unsafe_op_in_unsafe_fn`, `clippy::undocumented_unsafe_blocks`), every `unsafe` block must also carry a `SAFETY` comment, or the build warns.
+- **With the workspace lints in `code/Cargo.toml`** (`unsafe_op_in_unsafe_fn`, `clippy::undocumented_unsafe_blocks`), every `unsafe` block must also carry a `SAFETY` comment, or the build warns.
 
 **Not proved: still your job.**
 

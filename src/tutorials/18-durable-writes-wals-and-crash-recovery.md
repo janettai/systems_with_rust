@@ -113,7 +113,7 @@ The naive version destroyed the old contents the moment it opened the file, so 1
 
 `rkv` uses exactly this pattern for its `MANIFEST` file during compaction (chapter 19).
 
-## 7. What the Compiler Proved
+### Appending instead of rewriting: `rkv`'s log
 
 For a stream of small updates, rewriting the whole file each time is far too slow. Instead, databases **append** each change to a log and replay the log on startup. `rkv`'s engine is a log. Each record carries its own checksum:
 
@@ -140,6 +140,8 @@ Recovery reads records one at a time and verifies each:
 ```
 
 The crucial decision is in `replay_segment`. A bad record at the end of the **newest** segment is a torn write from a crash mid-append. That append was never acknowledged (the `sync_data` hadn't returned), so it's safe and correct to cut it off and continue. Only the *end* of the log can be torn, though: if an intact record follows the bad one, the damage isn't from a crash, and the engine refuses to open. (The first version of this code didn't make that check. Chapter 20's fault injection found the hole: one flipped bit near the start of the newest segment silently threw away every record after it.) A bad record anywhere in an **older** segment can't be explained by a crash, since those segments were complete and synced before the next one began, so it's real corruption, and the engine refuses to open rather than silently dropping data. The read path checks the CRC again on every `get`, so bit rot discovered later becomes an error, never a wrong value. (`read_to_end` through `take(body)` is chapter 12's lesson again: a corrupt length field mustn't make recovery allocate gigabytes.)
+
+## 7. What the Compiler Proved
 
 **Proved by the compiler:**
 

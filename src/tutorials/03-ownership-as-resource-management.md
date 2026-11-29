@@ -188,7 +188,7 @@ A type with a destructor can't be implicitly copied, because two copies would bo
 pub fn open_fds() -> Vec<i32>  // e.g. [0, 1, 2, 3]
 ```
 
-Calling it before and after a scope is the simplest leak test there is. We will turn it into a real test for `rkv`'s server: after a thousand connections open and close, the descriptor count must be back where it started.
+Calling it before and after a scope is the simplest leak test there is. `rkv` turns it into a real test for its server (`code/rkv/tests/fd_leak.rs`): after a thousand connections open and close, the descriptor count must be back where it started.
 
 **Watch the system calls.** On Linux, `strace -e trace=openat,close,write target/debug/fd_wrapper` shows exactly one `close(3)` per `openat` returning 3, at exactly the point where each owner's scope ends.
 

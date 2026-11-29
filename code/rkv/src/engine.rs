@@ -574,6 +574,13 @@ mod tests {
         Options { sync: false, max_segment_bytes: 256 }
     }
 
+    /// Chapter 2's advice: pin the size of hot structs. `Loc` is stored once per key
+    /// in the index, so growing it costs memory for every key (ch. 21 measures this).
+    #[test]
+    fn loc_is_16_bytes() {
+        assert_eq!(std::mem::size_of::<Loc>(), 16);
+    }
+
     #[test]
     fn set_get_delete_reopen() {
         let dir = tempfile::tempdir().unwrap();
