@@ -1,0 +1,178 @@
+{
+ "title": "A writer locks the engine, appends its record to an in-memory batch, unlocks, and waits on its ticket. If its ticket is already durable it acknowledges. If a sync is running it sleeps on a condition variable. Otherwise it becomes the leader: it marks a sync in progress, locks the engine just long enough to write the whole batch with one write call and index it, then fsyncs with no locks held, records the last ticket as durable, and wakes everyone. Writers that arrive during the sync form the next batch.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Group commit: who does what",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "w",
+   "x": 40,
+   "y": 60,
+   "width": 230,
+   "height": 90,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "writer\n1. lock engine\n2. append record to batch\n3. unlock, wait(ticket)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "d",
+   "x": 330,
+   "y": 60,
+   "width": 200,
+   "height": 90,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "durable \u2265 ticket?\n\u2192 acknowledge",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s",
+   "x": 330,
+   "y": 190,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "a sync is running?\n\u2192 sleep on condvar",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "l",
+   "x": 600,
+   "y": 60,
+   "width": 300,
+   "height": 200,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "otherwise: lead\n\u2022 syncing = true\n\u2022 lock engine: one write()\n   for the whole batch, index it,\n   unlock\n\u2022 fsync (no locks held)\n\u2022 durable = last ticket written\n\u2022 wake everyone",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 270,
+   "y": 105,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 430,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 530,
+   "y": 105,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 750,
+   "y": 260,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     -320,
+     30
+    ],
+    [
+     -320,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "label": {
+    "text": "notify_all: wake every waiter",
+    "fontSize": 13,
+    "strokeColor": "#15803d"
+   }
+  },
+  {
+   "type": "text",
+   "id": "n",
+   "x": 40,
+   "y": 330,
+   "text": "While the leader syncs, new writers append to the next batch in memory, never touching the file.\nThe busier the server, the larger each batch, and the fewer fsyncs per write.",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

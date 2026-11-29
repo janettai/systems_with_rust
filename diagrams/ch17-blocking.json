@@ -1,0 +1,207 @@
+{
+ "title": "Top: two tasks call std::thread::sleep and occupy both worker threads for 400 milliseconds, so an unrelated 10 millisecond timer can only run afterwards, 401 milliseconds late. Bottom: the same work moved to spawn_blocking runs on blocking pool threads, the workers stay free, and the timer is at most 3.6 milliseconds late",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Two tasks block both worker threads; a timer waits behind them",
+   "fontSize": 21
+  },
+  {
+   "type": "text",
+   "id": "l0",
+   "x": 40,
+   "y": 56,
+   "text": "std::thread::sleep inside the tasks",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "wl00",
+   "x": 40,
+   "y": 94,
+   "text": "worker 1",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b00",
+   "x": 140,
+   "y": 84,
+   "width": 400,
+   "height": 36,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "blocking_work() x2: 400 ms",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "wl01",
+   "x": 40,
+   "y": 138,
+   "text": "worker 2",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b01",
+   "x": 140,
+   "y": 128,
+   "width": 400,
+   "height": 36,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "blocking_work() x2: 400 ms",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "tick",
+   "x": 550,
+   "y": 106,
+   "width": 60,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "tick",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "res0",
+   "x": 140,
+   "y": 180,
+   "text": "worst timer delay 401 ms: the 10 ms sleep had no worker to run on",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 226,
+   "text": "the same work in spawn_blocking",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "wl10",
+   "x": 40,
+   "y": 264,
+   "text": "worker 1",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b10",
+   "x": 140,
+   "y": 254,
+   "width": 40,
+   "height": 36,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "h10",
+   "x": 190,
+   "y": 254,
+   "width": 60,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "tick",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "wl11",
+   "x": 40,
+   "y": 308,
+   "text": "worker 2",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b11",
+   "x": 140,
+   "y": 298,
+   "width": 40,
+   "height": 36,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "h11",
+   "x": 190,
+   "y": 298,
+   "width": 60,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "tick",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pool",
+   "x": 560,
+   "y": 254,
+   "width": 240,
+   "height": 80,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "blocking pool threads:\nthe 400 ms of sleeping",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "res1",
+   "x": 140,
+   "y": 350,
+   "text": "worst timer delay 3.6 ms",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  }
+ ]
+}

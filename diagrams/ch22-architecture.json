@@ -1,0 +1,360 @@
+{
+ "title": "The shipped rkv. Clients connect over TCP to an accept loop with a connection semaphore and graceful shutdown. Connection tasks handle framing and pipelining with an idle timeout. Reads, scans and unsynced writes run inline; durable sets and deletes go through spawn_blocking. Both paths reach the Store, either Bitcask or sorted segments, behind one mutex. Durable writes use group commit, where a leader writes the batch and fsyncs it to the segment files, WAL and manifest on disk. Beside the server, a metrics endpoint on port 9090 exposes counters, a latency histogram and group commit counts, and tracing writes logs to stderr for journald or docker logs. Everything is checked by unit, property and model tests, fuzzing, fault injection, simulation, and load and kill tests.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "rkv as shipped: every part, and the chapter that built it",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "cl",
+   "x": 40,
+   "y": 70,
+   "width": 150,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "clients\n(rkv CLI, apps)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "acc",
+   "x": 260,
+   "y": 60,
+   "width": 230,
+   "height": 80,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "accept loop\nconnection semaphore (ch. 17)\ngraceful shutdown (ch. 17, 22)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "conn",
+   "x": 560,
+   "y": 60,
+   "width": 250,
+   "height": 80,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "connection tasks\nframing + pipelining (ch. 12)\nidle timeout",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 190,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "TCP",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 490,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "inl",
+   "x": 480,
+   "y": 200,
+   "width": 190,
+   "height": 60,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "GET, SCAN, no-sync writes:\ninline (ch. 21)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "blk",
+   "x": 700,
+   "y": 200,
+   "width": 190,
+   "height": 60,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "durable SET / DEL:\nspawn_blocking (ch. 17)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 640,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 730,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "store",
+   "x": 480,
+   "y": 310,
+   "width": 410,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Store: Bitcask (ch. 18\u201319) | sorted segments (ch. 19)\nbehind one Mutex",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 575,
+   "y": 260,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a6",
+   "x": 795,
+   "y": 260,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "gc",
+   "x": 700,
+   "y": 410,
+   "width": 190,
+   "height": 60,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "group commit (ch. 21)\nleader: write + fsync",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "disk",
+   "x": 480,
+   "y": 410,
+   "width": 190,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "segments, WAL,\nMANIFEST (ch. 18\u201319)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a7",
+   "x": 795,
+   "y": 370,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a8",
+   "x": 700,
+   "y": 440,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -30,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "met",
+   "x": 40,
+   "y": 220,
+   "width": 300,
+   "height": 70,
+   "backgroundColor": "#f3d9fa",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "metrics endpoint :9090 (ch. 22)\ncounters, latency histogram,\ngroup commit writes/syncs",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "log",
+   "x": 40,
+   "y": 320,
+   "width": 300,
+   "height": 60,
+   "backgroundColor": "#f3d9fa",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "tracing \u2192 stderr (ch. 22)\n\u2192 journald / docker logs",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "line",
+   "id": "m1",
+   "x": 340,
+   "y": 255,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     70
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "tests",
+   "x": 40,
+   "y": 420,
+   "text": "checked by: unit + property + model tests,\nfuzzing, fault injection, simulation (ch. 20),\nload and kill -9 tests (ch. 21\u201322)",
+   "fontSize": 13,
+   "strokeColor": "#757575"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "title": "A Rust string slice is converted to a CString with a terminating NUL on the Rust heap and lent to C by pointer for the duration of the call. C returns a malloc'd greeting on the C heap; Rust views it with CStr::from_ptr, copies it into a Rust String, and then frees the original by calling the library's greet_free",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Strings across the boundary: who allocated it frees it",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "rh",
+   "x": 40,
+   "y": 50,
+   "width": 360,
+   "height": 320,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "rhl",
+   "x": 54,
+   "y": 58,
+   "text": "Rust heap",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "ch",
+   "x": 480,
+   "y": 50,
+   "width": 320,
+   "height": 320,
+   "backgroundColor": "#fff4e6",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "chl",
+   "x": 494,
+   "y": 58,
+   "text": "C heap (malloc)",
+   "fontSize": 15,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 60,
+   "y": 90,
+   "width": 150,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "\"world\": &str",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 60,
+   "y": 160,
+   "width": 220,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "CString \"world\\0\"",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 135,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "CString::new",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 510,
+   "y": 160,
+   "width": 260,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "malloc'd \"hello, world!\\0\"",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 280,
+   "y": 180,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     230,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb",
+   "label": {
+    "text": "as_ptr(): borrowed for the call",
+    "fontSize": 14,
+    "strokeColor": "#1e40af"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 60,
+   "y": 250,
+   "width": 240,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "CStr::from_ptr: a view",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 510,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -210,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#b45309",
+   "label": {
+    "text": "returned *mut c_char",
+    "fontSize": 14,
+    "strokeColor": "#b45309"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 60,
+   "y": 320,
+   "width": 280,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "String \"hello, world!\" (copy)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 180,
+   "y": 290,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "f",
+   "x": 510,
+   "y": 260,
+   "width": 260,
+   "height": 50,
+   "backgroundColor": "#ffc9c9",
+   "strokeColor": "#ef4444",
+   "label": {
+    "text": "greet_free(raw): C's free",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 640,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 392,
+   "text": "Never free C memory with Rust's allocator (or vice versa): they may be different allocators.\nCopy what you need into Rust, then hand the original back to the library that made it.",
+   "fontSize": 14
+  }
+ ]
+}

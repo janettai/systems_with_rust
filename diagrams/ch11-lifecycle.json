@@ -1,0 +1,370 @@
+{
+ "title": "Sequence diagram between a client and a server. The server creates a listening socket. The client sends SYN, the server's kernel replies SYN-ACK, the client sends ACK, and connect returns; the connection waits in the server's accept queue until accept returns it. The client writes a request which the server reads, and the server sends a reply. The client calls shutdown for writing, sending FIN, and the server's read returns 0. The server closes, sending FIN, and the client's read returns 0",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "A TCP connection's life, from both ends",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "hc",
+   "x": 40,
+   "y": 52,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "client",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "line",
+   "id": "lc",
+   "x": 140,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     560
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "hs",
+   "x": 560,
+   "y": 52,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "server",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "line",
+   "id": "ls",
+   "x": 660,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     560
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 560,
+   "y": 110,
+   "width": 200,
+   "height": 56,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "socket, bind, listen\n(TcpListener::bind)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "syn",
+   "x": 140,
+   "y": 196,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     520,
+     24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "SYN",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "synack",
+   "x": 660,
+   "y": 232,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -520,
+     24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "SYN-ACK",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ack",
+   "x": 140,
+   "y": 268,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     520,
+     24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "ACK",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 30,
+   "y": 282,
+   "width": 220,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "connect() returns",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 560,
+   "y": 304,
+   "width": 200,
+   "height": 56,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "in accept queue until\naccept() returns it",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "d1",
+   "x": 140,
+   "y": 384,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     520,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb",
+   "label": {
+    "text": "write(\"GET a\") -> data",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#1e40af"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 560,
+   "y": 398,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "read() returns 5 bytes",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "d2",
+   "x": 660,
+   "y": 456,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -520,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb",
+   "label": {
+    "text": "reply data",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#1e40af"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fin1",
+   "x": 140,
+   "y": 500,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     520,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#b45309",
+   "label": {
+    "text": "shutdown(Write) -> FIN",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#b45309"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 560,
+   "y": 514,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "read() returns 0 (EOF)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fin2",
+   "x": 660,
+   "y": 580,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -520,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#b45309",
+   "label": {
+    "text": "close() -> FIN",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#b45309"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c3",
+   "x": 30,
+   "y": 594,
+   "width": 220,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "read() returns 0 (EOF)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 668,
+   "text": "The handshake is done by the kernels: connect() can succeed before the server calls accept().\nEach direction is closed separately: FIN means \"no more data from me\", not \"go away\".",
+   "fontSize": 14
+  }
+ ]
+}

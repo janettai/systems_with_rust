@@ -1,0 +1,208 @@
+{
+ "title": "A partition separates node 0, the old leader in term 1, from node 1, promoted to leader in term 2, and node 2, its follower. Clients write to both leaders. With asynchronous acknowledgements both sides say OK and one side loses its acknowledged writes after healing. With majority acknowledgements node 0 cannot reach a majority, so its clients get errors, but its log still holds unacknowledged phantom writes. Adding term checks lets the new leader find where the logs diverge, truncate node 0 there, and resend, so all replicas agree and nothing acknowledged is lost. Still missing, and supplied by Raft: who may become leader, one leader per term, and when an entry is committed.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Split brain: two leaders, and what each acknowledgement rule allows",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "n0",
+   "x": 40,
+   "y": 70,
+   "width": 170,
+   "height": 60,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "node 0\nold leader, term 1",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n1",
+   "x": 420,
+   "y": 70,
+   "width": 170,
+   "height": 60,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "node 1\nnew leader, term 2",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n2",
+   "x": 640,
+   "y": 70,
+   "width": 150,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "node 2\nfollower",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "line",
+   "id": "cut",
+   "x": 300,
+   "y": 50,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     110
+    ]
+   ],
+   "strokeColor": "#b91c1c",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "cutl",
+   "x": 250,
+   "y": 170,
+   "text": "partition",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "arrow",
+   "id": "c0",
+   "x": 125,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -70
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "clients write x",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "c1",
+   "x": 505,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -70
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "clients write x",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "s",
+   "x": 590,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "x": 40,
+   "y": 240,
+   "text": "async acks:     both sides say OK \u2192 after healing, one side's acknowledged writes are gone",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "x": 40,
+   "y": 272,
+   "text": "majority acks:  node 0 can't reach a majority, so its clients get errors, not lies;",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "t2b",
+   "x": 40,
+   "y": 296,
+   "text": "                but its log still holds 50 unacknowledged \"phantom\" writes",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "x": 40,
+   "y": 328,
+   "text": "+ term checks:  the new leader finds where the logs diverge (term 1 vs 2), cuts node 0's",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "t3b",
+   "x": 40,
+   "y": 352,
+   "text": "                log there, and resends: all replicas agree, nothing acknowledged is lost",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "t4",
+   "x": 40,
+   "y": 392,
+   "text": "Still missing (Raft): who may become leader, one leader per term, and when an entry is committed.",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

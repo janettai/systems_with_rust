@@ -1,0 +1,259 @@
+{
+ "title": "Three processes, ls, grep and wc, connected by two pipes. ls writes to pipe 1 through its descriptor 1; grep reads pipe 1 on descriptor 0 and writes pipe 2 on descriptor 1; wc reads pipe 2 on descriptor 0 and writes to the terminal",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "ls /usr/bin | grep ^z | wc -l: three processes, two pipes",
+   "fontSize": 21
+  },
+  {
+   "type": "rectangle",
+   "id": "ls",
+   "x": 40,
+   "y": 80,
+   "width": 180,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "ls",
+    "fontSize": 16,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "grep",
+   "x": 310,
+   "y": 80,
+   "width": 180,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "grep ^z",
+    "fontSize": 16,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "wc",
+   "x": 580,
+   "y": 80,
+   "width": 180,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "wc -l",
+    "fontSize": 16,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "p1",
+   "x": 225,
+   "y": 190,
+   "width": 80,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "pipe 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "p2",
+   "x": 495,
+   "y": 190,
+   "width": 80,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "pipe 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 180,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     65
+    ],
+    [
+     45,
+     65
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "fd 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 305,
+   "y": 215,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     45,
+     0
+    ],
+    [
+     45,
+     -65
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "fd 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 450,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     65
+    ],
+    [
+     45,
+     65
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "fd 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 575,
+   "y": 215,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     45,
+     0
+    ],
+    [
+     45,
+     -65
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "fd 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 760,
+   "y": 115,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "tty",
+   "x": 826,
+   "y": 104,
+   "text": "terminal",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "k",
+   "x": 225,
+   "y": 252,
+   "text": "kernel buffers",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 292,
+   "text": "The parent creates each pipe, hands one end to each neighbour, and must close its own copies.\nA reader sees EOF only after every copy of the write end, in every process, is closed.",
+   "fontSize": 15
+  }
+ ]
+}

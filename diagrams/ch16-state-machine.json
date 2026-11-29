@@ -1,0 +1,211 @@
+{
+ "title": "The async function handle, which loops reading into a 4 KiB buffer and writing it back, is compiled into a state machine with states Start, AwaitingRead holding the stream, buffer and read future, AwaitingWrite holding the stream, buffer, count and write future, and Done. Ready results move between states; Pending returns to the executor and resumes in the same state later. Locals that live across an await become fields, which is why this future is over 4 kilobytes",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "`async fn handle` is compiled into a state machine",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "code",
+   "x": 40,
+   "y": 50,
+   "width": 360,
+   "height": 190,
+   "backgroundColor": "#f1f3f5",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "ct",
+   "x": 54,
+   "y": 60,
+   "text": "async fn handle(mut s: TcpStream) {\n    let mut buf = [0u8; 4096];\n    loop {\n        let n = s.read(&mut buf).await?;\n        if n == 0 { return Ok(()) }\n        s.write_all(&buf[..n]).await?;\n    }\n}",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 440,
+   "y": 50,
+   "width": 200,
+   "height": 50,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Start\n{ s }",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 440,
+   "y": 140,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "AwaitingRead\n{ s, buf, read future }",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 700,
+   "y": 140,
+   "width": 250,
+   "height": 60,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "AwaitingWrite\n{ s, buf, n, write future }",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 440,
+   "y": 250,
+   "width": 200,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Done",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "t0",
+   "x": 540,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "t1",
+   "x": 640,
+   "y": 160,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "Ready(n>0)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "t2",
+   "x": 700,
+   "y": 190,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "Ready",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "t3",
+   "x": 540,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "Ready(0)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "text",
+   "id": "pend",
+   "x": 660,
+   "y": 240,
+   "text": "Pending in either state:\nreturn to the executor, keep\nthe state, resume here later",
+   "fontSize": 14,
+   "strokeColor": "#6d28d9"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 330,
+   "text": "Locals that live across an .await (buf, n, s) become fields of the state: that's why this\nfuture is over 4 KiB, and why 2,000 connections cost 13 MB instead of 2.4 MB.",
+   "fontSize": 14
+  }
+ ]
+}

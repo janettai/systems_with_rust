@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ~/Library/LaunchAgents/local.rkv.plist
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.rkv.plist
+     launchctl bootout   gui/$(id -u)/local.rkv
+     Edit the two paths below for your machine (launchd does not expand ~). -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.rkv</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/rkv</string>
+        <string>serve</string>
+        <string>--dir</string>
+        <string>/Users/Shared/rkv-data</string>
+        <string>--addr</string>
+        <string>127.0.0.1:7878</string>
+        <string>--metrics-addr</string>
+        <string>127.0.0.1:9090</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- Restart after a crash, but not after a clean exit (e.g. bootout -> SIGTERM). -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ExitTimeOut</key>
+    <integer>15</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardErrorPath</key>
+    <string>/Users/Shared/rkv-data.log</string>
+</dict>
+</plist>

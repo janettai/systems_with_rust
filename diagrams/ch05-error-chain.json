@@ -1,0 +1,152 @@
+{
+ "title": "Three nested error boxes. The outermost is an anyhow error carrying the context loading rkv config from /etc/rkv.conf. Inside it is the library's ConfigError::Io with the path. Inside that is the std::io::Error with kind NotFound and raw OS error 2. Beside them is the printed output, one caused-by line per layer",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Errors wrap errors: each layer adds what it knows",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "o",
+   "x": 40,
+   "y": 56,
+   "width": 520,
+   "height": 300,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "opacity": 60,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "ol",
+   "x": 60,
+   "y": 66,
+   "text": "anyhow::Error (application)",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "text",
+   "id": "oc",
+   "x": 60,
+   "y": 90,
+   "text": "context: \"loading rkv config from /etc/rkv.conf\"",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "m",
+   "x": 70,
+   "y": 124,
+   "width": 460,
+   "height": 210,
+   "backgroundColor": "#e5dbff",
+   "strokeColor": "#8b5cf6",
+   "opacity": 70,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "ml",
+   "x": 90,
+   "y": 134,
+   "text": "ConfigError::Io (library)",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#6d28d9"
+  },
+  {
+   "type": "text",
+   "id": "mc",
+   "x": 90,
+   "y": 158,
+   "text": "path: /etc/rkv.conf",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "i",
+   "x": 100,
+   "y": 192,
+   "width": 400,
+   "height": 120,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "opacity": 80,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "x": 120,
+   "y": 202,
+   "text": "std::io::Error (std)",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "ic",
+   "x": 120,
+   "y": 226,
+   "text": "kind: NotFound\nraw_os_error: Some(2)\nfrom open(\"/etc/rkv.conf\")",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "outh",
+   "x": 600,
+   "y": 66,
+   "text": "what the user sees",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "out",
+   "x": 600,
+   "y": 92,
+   "width": 360,
+   "height": 130,
+   "backgroundColor": "#212529",
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "outt",
+   "x": 614,
+   "y": 104,
+   "text": "error: loading rkv config\n  from /etc/rkv.conf\n  caused by: cannot read\n    /etc/rkv.conf\n  caused by: No such file or\n    directory (os error 2)",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#f8f9fa"
+  },
+  {
+   "type": "text",
+   "id": "ex",
+   "x": 600,
+   "y": 250,
+   "text": "Display shows one layer;\nError::source() leads to the\nnext; e.chain() walks them all.",
+   "fontSize": 15,
+   "strokeColor": "#343a40"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "title": "Two I/O models. Readiness, as with epoll and kqueue in chapter 15: register interest in a descriptor, the kernel reports it is readable, then you call read with a buffer borrowed for that one call. Completion, as with io_uring: you put a read request naming the buffer into the submission ring, the kernel performs the read whenever it likes, and a completion ring entry reports it is done; the buffer belonged to the kernel until then. So the buffer must be owned by the operation rather than borrowed, because a cancelled future cannot take back memory the kernel may still write into; APIs therefore pass buffers by value and return them with the result.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Readiness (chapter 15) vs completion (io_uring)",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "r",
+   "x": 40,
+   "y": 60,
+   "text": "readiness: epoll / kqueue",
+   "fontSize": 17
+  },
+  {
+   "type": "rectangle",
+   "id": "r1",
+   "x": 40,
+   "y": 95,
+   "width": 210,
+   "height": 50,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "register interest in fd",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r2",
+   "x": 290,
+   "y": 95,
+   "width": 210,
+   "height": 50,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel: \"fd is readable\"",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r3",
+   "x": 540,
+   "y": 95,
+   "width": 260,
+   "height": 50,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "you call read(fd, &mut buf)\nbuffer borrowed for one call",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ra",
+   "x": 250,
+   "y": 120,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "rb",
+   "x": 500,
+   "y": 120,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "c",
+   "x": 40,
+   "y": 180,
+   "text": "completion: io_uring",
+   "fontSize": 17
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 40,
+   "y": 215,
+   "width": 210,
+   "height": 60,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "put \"read fd into buf\"\nin the submission ring",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 290,
+   "y": 215,
+   "width": 210,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel does the read,\nwhenever it likes",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c3",
+   "x": 540,
+   "y": 215,
+   "width": 260,
+   "height": 60,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "completion ring: \"done, n bytes\"\nbuffer was the kernel's until now",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ca",
+   "x": 250,
+   "y": 245,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "cb",
+   "x": 500,
+   "y": 245,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "n",
+   "x": 40,
+   "y": 300,
+   "text": "So the buffer must be owned by the operation, not borrowed: a dropped (cancelled) future\ncan't take back memory the kernel may still write into. APIs pass buffers by value:\n  async fn read_at(&self, buf: Vec<u8>, pos: u64) -> (io::Result<usize>, Vec<u8>)",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "title": "The producer writes a value into slot 0, then stores tail equals 1 with Release. The consumer loads tail with Acquire, sees 1, and then reads slot 0. The Release store synchronizes with the Acquire load, so everything the producer wrote before the store is visible to the consumer after the load. With Relaxed on both, the consumer could see the new tail before the value",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Release / Acquire: publishing a slot to another thread",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "hp",
+   "x": 40,
+   "y": 52,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "producer thread",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "lp",
+   "x": 170,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "hc",
+   "x": 520,
+   "y": 52,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "consumer thread",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "lc",
+   "x": 650,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "p1",
+   "x": 40,
+   "y": 120,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "write value into slot 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "p2",
+   "x": 40,
+   "y": 190,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "roughness": 0,
+   "label": {
+    "text": "tail.store(1, Release)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 520,
+   "y": 250,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "roughness": 0,
+   "label": {
+    "text": "tail.load(Acquire) == 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 520,
+   "y": 320,
+   "width": 260,
+   "height": 44,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "read value from slot 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "sync",
+   "x": 300,
+   "y": 212,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#8b5cf6",
+   "strokeWidth": 3,
+   "label": {
+    "text": "synchronizes-with",
+    "fontSize": 14,
+    "strokeColor": "#6d28d9"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "o1",
+   "x": 170,
+   "y": 164,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     26
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "o2",
+   "x": 650,
+   "y": 294,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     26
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 40,
+   "y": 250,
+   "text": "everything written before\nthe Release store...",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 520,
+   "y": 372,
+   "text": "...is visible after the\nAcquire load that sees it",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 420,
+   "text": "With Relaxed on both, the consumer may see tail == 1 and still read slot 0 before the value\nis there. loom found exactly that: \"Causality violation: Concurrent write accesses to UnsafeCell\".",
+   "fontSize": 14
+  }
+ ]
+}

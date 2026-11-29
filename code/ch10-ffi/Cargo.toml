@@ -1,0 +1,18 @@
+[package]
+name = "ch10-ffi"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"] # staticlib: so C programs can link our exported functions
+
+[lints]
+workspace = true
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+cc = "1.12.0"

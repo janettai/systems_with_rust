@@ -1,0 +1,756 @@
+{
+ "title": "The 21 bytes of an rkv frame for SET lang = rust: four bytes 00 00 00 11 giving the body length 17 as a big-endian u32, then the body: tag byte 02 for SET, a four-byte key length of 4, the key bytes l a n g, a four-byte value length of 4, and the value bytes r u s t",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "One rkv frame: SET \"lang\" = \"rust\" (21 bytes)",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "b0",
+   "x": 40,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i0",
+   "x": 53,
+   "y": 120,
+   "text": "0",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 78,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i1",
+   "x": 91,
+   "y": 120,
+   "text": "1",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 116,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i2",
+   "x": 129,
+   "y": 120,
+   "text": "2",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b3",
+   "x": 154,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "11",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i3",
+   "x": 167,
+   "y": 120,
+   "text": "3",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b4",
+   "x": 192,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "roughness": 0,
+   "label": {
+    "text": "02",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i4",
+   "x": 205,
+   "y": 120,
+   "text": "4",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b5",
+   "x": 230,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i5",
+   "x": 243,
+   "y": 120,
+   "text": "5",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b6",
+   "x": 268,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i6",
+   "x": 281,
+   "y": 120,
+   "text": "6",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b7",
+   "x": 306,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i7",
+   "x": 319,
+   "y": 120,
+   "text": "7",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b8",
+   "x": 344,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "04",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i8",
+   "x": 357,
+   "y": 120,
+   "text": "8",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b9",
+   "x": 382,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "l",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i9",
+   "x": 395,
+   "y": 120,
+   "text": "9",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b10",
+   "x": 420,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "a",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i10",
+   "x": 428,
+   "y": 120,
+   "text": "10",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b11",
+   "x": 458,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "n",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i11",
+   "x": 466,
+   "y": 120,
+   "text": "11",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b12",
+   "x": 496,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "g",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i12",
+   "x": 504,
+   "y": 120,
+   "text": "12",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b13",
+   "x": 534,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i13",
+   "x": 542,
+   "y": 120,
+   "text": "13",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b14",
+   "x": 572,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i14",
+   "x": 580,
+   "y": 120,
+   "text": "14",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b15",
+   "x": 610,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i15",
+   "x": 618,
+   "y": 120,
+   "text": "15",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b16",
+   "x": 648,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "04",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i16",
+   "x": 656,
+   "y": 120,
+   "text": "16",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b17",
+   "x": 686,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "r",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i17",
+   "x": 694,
+   "y": 120,
+   "text": "17",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b18",
+   "x": 724,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "u",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i18",
+   "x": 732,
+   "y": 120,
+   "text": "18",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b19",
+   "x": 762,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "s",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i19",
+   "x": 770,
+   "y": 120,
+   "text": "19",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b20",
+   "x": 800,
+   "y": 70,
+   "width": 38,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "t",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i20",
+   "x": 808,
+   "y": 120,
+   "text": "20",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "br0",
+   "x": 43,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ]
+   ],
+   "strokeColor": "#b91c1c",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl0",
+   "x": 42,
+   "y": 160,
+   "text": "body length = 17\n(u32, big-endian)",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "line",
+   "id": "br1",
+   "x": 195,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ]
+   ],
+   "strokeColor": "#6d28d9",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl1",
+   "x": 184,
+   "y": 196,
+   "text": "tag 2 = SET",
+   "fontSize": 14,
+   "strokeColor": "#6d28d9"
+  },
+  {
+   "type": "line",
+   "id": "br2",
+   "x": 233,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ]
+   ],
+   "strokeColor": "#b45309",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl2",
+   "x": 232,
+   "y": 160,
+   "text": "key length\n= 4",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "line",
+   "id": "br3",
+   "x": 385,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ]
+   ],
+   "strokeColor": "#1e40af",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl3",
+   "x": 384,
+   "y": 160,
+   "text": "key bytes",
+   "fontSize": 14,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "line",
+   "id": "br4",
+   "x": 537,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ]
+   ],
+   "strokeColor": "#b45309",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl4",
+   "x": 536,
+   "y": 160,
+   "text": "value length\n= 4",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "line",
+   "id": "br5",
+   "x": 689,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ]
+   ],
+   "strokeColor": "#15803d",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "bl5",
+   "x": 688,
+   "y": 160,
+   "text": "value bytes",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "hdr",
+   "x": 40,
+   "y": 30,
+   "text": "frame header",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "bd",
+   "x": 192,
+   "y": 30,
+   "text": "body: what Request::decode sees",
+   "fontSize": 14,
+   "strokeColor": "#6d28d9"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 236,
+   "text": "Every variable-length field carries its own length, so the decoder never searches for a\ndelimiter, and keys and values can contain any bytes, including newlines and zeros.",
+   "fontSize": 15
+  }
+ ]
+}

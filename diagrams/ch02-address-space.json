@@ -1,0 +1,214 @@
+{
+ "title": "The process address space from high to low addresses: the main thread's stack, a guard region, a large unmapped gap, the heap, mutable statics, and the code and read-only data segment, with the addresses printed by addresses.rs pointing into each",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Where the values in addresses.rs live (macOS, arm64)",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "hi",
+   "x": 60,
+   "y": 46,
+   "text": "high addresses",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "stk",
+   "x": 60,
+   "y": 72,
+   "width": 280,
+   "height": 110,
+   "backgroundColor": "#c3fae8",
+   "label": {
+    "text": "Stack (main thread)\n8 MiB",
+    "fontSize": 17
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "grd",
+   "x": 60,
+   "y": 182,
+   "width": 280,
+   "height": 50,
+   "backgroundColor": "#ffc9c9",
+   "label": {
+    "text": "stack guard: no access",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "gap",
+   "x": 60,
+   "y": 232,
+   "width": 280,
+   "height": 90,
+   "strokeStyle": "dashed",
+   "strokeColor": "#adb5bd",
+   "label": {
+    "text": "unmapped\n(most of the address space)",
+    "fontSize": 14,
+    "strokeColor": "#757575"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "heap",
+   "x": 60,
+   "y": 322,
+   "width": 280,
+   "height": 80,
+   "backgroundColor": "#ffd8a8",
+   "label": {
+    "text": "Heap (malloc)",
+    "fontSize": 17
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "data",
+   "x": 60,
+   "y": 402,
+   "width": 280,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "label": {
+    "text": "__DATA: mutable statics",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "text",
+   "x": 60,
+   "y": 446,
+   "width": 280,
+   "height": 100,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "__TEXT: machine code\n+ read-only data",
+    "fontSize": 17
+   }
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "x": 60,
+   "y": 556,
+   "text": "low addresses",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "sr",
+   "x": 420,
+   "y": 74,
+   "text": "0x16f51c000 - 0x16fd14000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "sa",
+   "x": 420,
+   "y": 96,
+   "text": "0x16fd124b8  on_stack\n0x16fd12474  local, frame 1\n0x16fd123f4  local, frame 3",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "arrow",
+   "id": "sarr",
+   "x": 410,
+   "y": 118,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "ha",
+   "x": 420,
+   "y": 350,
+   "text": "0x100735470  Box<u64>",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "arrow",
+   "id": "harr",
+   "x": 410,
+   "y": 359,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "da",
+   "x": 420,
+   "y": 414,
+   "text": "(a static mut or an atomic would live here)",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "ta",
+   "x": 420,
+   "y": 468,
+   "text": "0x1000ec9a4  fn main\n0x100124770  \"hello\"\n0x100124778  static COUNTER",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "arrow",
+   "id": "tarr",
+   "x": 410,
+   "y": 496,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -70,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  }
+ ]
+}

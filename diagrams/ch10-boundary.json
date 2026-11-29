@@ -1,0 +1,245 @@
+{
+ "title": "Rust code calls a safe wrapper, which calls unsafe extern C declarations in a sys module, which call across the C ABI into a C library compiled by build.rs. Integers, floats, raw pointers with lengths, NUL-terminated strings, repr C structs, function pointers and void pointer context can cross. References with lifetimes, String, Vec, Box, closures, trait objects, Result and panics cannot",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "What can cross the C ABI boundary",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "rz",
+   "x": 40,
+   "y": 50,
+   "width": 330,
+   "height": 330,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "rzl",
+   "x": 54,
+   "y": 58,
+   "text": "Rust",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "app",
+   "x": 70,
+   "y": 90,
+   "width": 270,
+   "height": 50,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "your code (safe)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "wrap",
+   "x": 70,
+   "y": 160,
+   "width": 270,
+   "height": 60,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "safe wrapper:\nchecks, converts, owns",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sys",
+   "x": 70,
+   "y": 240,
+   "width": 270,
+   "height": 60,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "mod sys: unsafe extern \"C\"\ndeclarations",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 205,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 205,
+   "y": 220,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "bnd",
+   "x": 400,
+   "y": 50,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     330
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "x": 340,
+   "y": 388,
+   "text": "C ABI",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "cz",
+   "x": 430,
+   "y": 50,
+   "width": 330,
+   "height": 330,
+   "backgroundColor": "#fff4e6",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "czl",
+   "x": 444,
+   "y": 58,
+   "text": "C library",
+   "fontSize": 15,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "rectangle",
+   "id": "c",
+   "x": 460,
+   "y": 160,
+   "width": 270,
+   "height": 60,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "stats.c\n(compiled by build.rs)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "call",
+   "x": 340,
+   "y": 270,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     0
+    ],
+    [
+     120,
+     -50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "ok",
+   "x": 40,
+   "y": 420,
+   "text": "crosses:   integers, floats, raw pointers + lengths, NUL-terminated strings,\n           #[repr(C)] structs, extern \"C\" function pointers, void* context",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "x": 40,
+   "y": 470,
+   "text": "doesn't:   references with lifetimes, String/Vec/Box (layout and allocator),\n           closures, trait objects, Result, panics",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  }
+ ]
+}

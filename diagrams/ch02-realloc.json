@@ -1,0 +1,428 @@
+{
+ "title": "When push finds a full Vec, it allocates a new buffer with double the capacity, copies the four existing items, writes the fifth, updates ptr, cap and len, and frees the old buffer. A reference named first that pointed into the old buffer would now dangle, which is why the borrow checker rejects the program",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "push on a full Vec: allocate, copy, free",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "vl",
+   "x": 60,
+   "y": 66,
+   "text": "v: Vec<i32>",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "vp",
+   "x": 60,
+   "y": 92,
+   "width": 150,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "ptr",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "vc",
+   "x": 60,
+   "y": 128,
+   "width": 150,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "cap 4 -> 8",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "vn",
+   "x": 60,
+   "y": 164,
+   "width": 150,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "len 4 -> 5",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "ol",
+   "x": 320,
+   "y": 66,
+   "text": "old buffer (cap 4)",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "ob0",
+   "x": 320,
+   "y": 92,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "1",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "ob1",
+   "x": 370,
+   "y": 92,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "2",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "ob2",
+   "x": 420,
+   "y": 92,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "3",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "ob3",
+   "x": 470,
+   "y": 92,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "4",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "line",
+   "id": "x1",
+   "x": 316,
+   "y": 88,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     208,
+     52
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3
+  },
+  {
+   "type": "line",
+   "id": "x2",
+   "x": 316,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     208,
+     -52
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "freed",
+   "x": 540,
+   "y": 104,
+   "text": "freed by push",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "arrow",
+   "id": "copy",
+   "x": 420,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     92
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#8b5cf6",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "copy 4 items",
+    "fontSize": 14,
+    "strokeColor": "#6d28d9"
+   }
+  },
+  {
+   "type": "text",
+   "id": "nl",
+   "x": 320,
+   "y": 236,
+   "text": "new buffer (cap 8)",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "nb0",
+   "x": 320,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "1",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb1",
+   "x": 370,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "2",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb2",
+   "x": 420,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "3",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb3",
+   "x": 470,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "4",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb4",
+   "x": 520,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "5",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb5",
+   "x": 570,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb6",
+   "x": 620,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "nb7",
+   "x": 670,
+   "y": 262,
+   "width": 50,
+   "height": 44,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "vpa",
+   "x": 210,
+   "y": 110,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     174
+    ],
+    [
+     110,
+     174
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rectangle",
+   "id": "first",
+   "x": 60,
+   "y": 350,
+   "width": 150,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "first: &i32",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fa",
+   "x": 210,
+   "y": 370,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     0
+    ],
+    [
+     80,
+     -256
+    ],
+    [
+     110,
+     -256
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 60,
+   "y": 420,
+   "text": "If `first` borrowed v[0] before the push, it would now point into freed memory.\nRust rejects the program: push needs &mut v while `first` still borrows v.",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "dl",
+   "x": 222,
+   "y": 378,
+   "text": "dangling",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  }
+ ]
+}

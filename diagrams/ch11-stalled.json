@@ -1,0 +1,133 @@
+{
+ "title": "Two timelines. With one thread, the server accepts a client that never sends and blocks reading from it, so a second client's ping waits in the accept queue and gets no echo after 2 seconds, even though its connect succeeded. With a thread per connection, one thread blocks harmlessly on the silent client while a second thread echoes the ping immediately",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "One silent client: one thread vs a thread per connection",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 52,
+   "text": "one thread: handle() one connection at a time",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "a1",
+   "x": 40,
+   "y": 80,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "accept: staller",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "a2",
+   "x": 240,
+   "y": 80,
+   "width": 470,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "read(staller) blocks... (it never sends)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 240,
+   "y": 140,
+   "width": 470,
+   "height": 44,
+   "backgroundColor": "#fff3bf",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "ping waits in the accept queue: no echo after 2 s",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 40,
+   "y": 152,
+   "text": "connect() OK",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 40,
+   "y": 216,
+   "text": "thread per connection",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "t1",
+   "x": 40,
+   "y": 244,
+   "width": 640,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "thread 1: read(staller) blocks, harmlessly",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "t2",
+   "x": 40,
+   "y": 298,
+   "width": 160,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "thread 2: ping",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "t2n",
+   "x": 210,
+   "y": 310,
+   "text": "echo after 0 ms",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 364,
+   "text": "The cost moves: 2,000 idle clients = 2,001 threads, 38 MB resident, 4 GB of reserved stack.",
+   "fontSize": 14
+  }
+ ]
+}

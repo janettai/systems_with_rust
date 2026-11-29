@@ -1,0 +1,281 @@
+{
+ "title": "An eight-slot queue with slots 3 to 6 full. head is 3: the consumer reads slot 3 and then stores head plus 1. tail is 7: the producer writes slot 7 and then stores tail plus 1. The producer writes only tail and empty slots, the consumer only head and full slots",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Spsc<T, 8>: each index has exactly one writer",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 60,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i0",
+   "x": 90,
+   "y": 136,
+   "text": "0",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 130,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i1",
+   "x": 160,
+   "y": 136,
+   "text": "1",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 200,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i2",
+   "x": 230,
+   "y": 136,
+   "text": "2",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 270,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "T",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i3",
+   "x": 300,
+   "y": 136,
+   "text": "3",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 340,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "T",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i4",
+   "x": 370,
+   "y": 136,
+   "text": "4",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s5",
+   "x": 410,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "T",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i5",
+   "x": 440,
+   "y": 136,
+   "text": "5",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s6",
+   "x": 480,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "T",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i6",
+   "x": 510,
+   "y": 136,
+   "text": "6",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s7",
+   "x": 550,
+   "y": 80,
+   "width": 70,
+   "height": 50,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "i7",
+   "x": 580,
+   "y": 136,
+   "text": "7",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ha",
+   "x": 305,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -60
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "hl",
+   "x": 250,
+   "y": 206,
+   "text": "head = 3\nconsumer pops here,\nthen stores head + 1",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "arrow",
+   "id": "ta",
+   "x": 585,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -60
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl",
+   "x": 500,
+   "y": 206,
+   "text": "tail = 7\nproducer pushes here,\nthen stores tail + 1",
+   "fontSize": 14,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 290,
+   "text": "The producer only writes tail and the empty slots; the consumer only writes head and reads full ones.\nNo locks: each side reads the other's index (Acquire) and publishes its own (Release).",
+   "fontSize": 14
+  }
+ ]
+}

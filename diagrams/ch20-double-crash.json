@@ -1,0 +1,188 @@
+{
+ "title": "Four log states. One: a power cut during write 10 leaves writes 0 to 9 followed by a torn record. Two: recovery leaves the torn record in place, and writes 11 to 36 are appended after it and acknowledged. Three: at the next recovery, reading stops at the torn record, so 26 acknowledged writes are lost. Fixed: recovery truncates the torn tail before accepting new writes, so writes 11 to 36 follow write 9 directly.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "The double-crash bug: a torn tail left in place swallows later writes",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "s1",
+   "x": 40,
+   "y": 78,
+   "text": "1. power cut during write 10",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "a1",
+   "x": 330,
+   "y": 70,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 0\u20139",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "a2",
+   "x": 530,
+   "y": 70,
+   "width": 60,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "10?",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "text",
+   "id": "s2",
+   "x": 40,
+   "y": 148,
+   "text": "2. recovery keeps the garbage;\n    writes 11\u201336 are acknowledged",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 330,
+   "y": 140,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 0\u20139",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 530,
+   "y": 140,
+   "width": 60,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "10?",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b3",
+   "x": 590,
+   "y": 140,
+   "width": 260,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 11\u201336 (synced!)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "text",
+   "id": "s3",
+   "x": 40,
+   "y": 238,
+   "text": "3. next recovery stops at the\n    first bad record",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 330,
+   "y": 230,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 0\u20139",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 530,
+   "y": 230,
+   "width": 60,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "stop",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c3",
+   "x": 590,
+   "y": 230,
+   "width": 260,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "26 acknowledged writes lost",
+    "fontSize": 14,
+    "strokeColor": "#b91c1c"
+   }
+  },
+  {
+   "type": "text",
+   "id": "s4",
+   "x": 40,
+   "y": 328,
+   "text": "fixed: recovery truncates\n    the torn tail and syncs",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "d1",
+   "x": 330,
+   "y": 320,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 0\u20139",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "d3",
+   "x": 530,
+   "y": 320,
+   "width": 260,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "writes 11\u201336",
+    "fontSize": 14
+   }
+  }
+ ]
+}

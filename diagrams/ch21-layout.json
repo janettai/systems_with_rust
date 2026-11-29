@@ -1,0 +1,277 @@
+{
+ "title": "Two layouts of the same index. In a BTreeMap from Vec of bytes to location, every key is its own heap block, so the tree nodes hold pointers to keys scattered across memory: about 1.09 million live blocks and 62 megabytes, and each lookup chases pointers. In a sorted vector plus one key buffer, the entries are start, length and location triples in one contiguous array, and all key bytes sit back to back in a second array: two blocks and 37 megabytes, iteration in 0.4 milliseconds instead of 1.0, but lookups are a binary search over a million entries at about 550 nanoseconds.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "The same index, two layouts",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "x": 40,
+   "y": 56,
+   "text": "BTreeMap<Vec<u8>, Loc>: one heap block per key, scattered",
+   "fontSize": 16
+  },
+  {
+   "type": "rectangle",
+   "id": "n0",
+   "x": 40,
+   "y": 90,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "ptr, len, cap\n+ Loc",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n1",
+   "x": 150,
+   "y": 90,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "ptr, len, cap\n+ Loc",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n2",
+   "x": 260,
+   "y": 90,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "ptr, len, cap\n+ Loc",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n3",
+   "x": 370,
+   "y": 90,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "ptr, len, cap\n+ Loc",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k0",
+   "x": 620,
+   "y": 190,
+   "width": 110,
+   "height": 30,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "\"user:\u20260\"",
+    "fontSize": 12,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p0",
+   "x": 90,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     585,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "k1",
+   "x": 100,
+   "y": 180,
+   "width": 110,
+   "height": 30,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "\"user:\u20261\"",
+    "fontSize": 12,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p1",
+   "x": 200,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -45,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "k2",
+   "x": 780,
+   "y": 170,
+   "width": 110,
+   "height": 30,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "\"user:\u20262\"",
+    "fontSize": 12,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p2",
+   "x": 310,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     525,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "k3",
+   "x": 330,
+   "y": 205,
+   "width": 110,
+   "height": 30,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "\"user:\u20263\"",
+    "fontSize": 12,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p3",
+   "x": 420,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -35,
+     75
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "x": 40,
+   "y": 250,
+   "text": "1,090,913 live blocks \u00b7 62 MB \u00b7 each lookup chases pointers",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "x": 40,
+   "y": 300,
+   "text": "sorted Vec + one key buffer: two blocks, contiguous",
+   "fontSize": 16
+  },
+  {
+   "type": "rectangle",
+   "id": "e",
+   "x": 40,
+   "y": 334,
+   "width": 440,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "(0,13,Loc) (13,13,Loc) (26,13,Loc) (39,13,Loc) \u2026",
+    "fontSize": 13,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "kb",
+   "x": 40,
+   "y": 384,
+   "width": 440,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "user:00000000user:00000001user:00000002\u2026",
+    "fontSize": 13,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "x": 500,
+   "y": 345,
+   "text": "2 blocks \u00b7 37 MB\niterate: 0.4 ms (vs 1.0 ms)\nbut lookup: binary search\nover 1M entries, 550 ns",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

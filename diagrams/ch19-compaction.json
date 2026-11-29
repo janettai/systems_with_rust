@@ -1,0 +1,224 @@
+{
+ "title": "Three segments: the newest holds b equals 9 and a tombstone for c; the middle holds a equals 5 and c equals 7; the oldest holds a equals 1, b equals 2 and d equals 4. Merging them, the newest version of each key wins: a equals 5, b equals 9, d equals 4. c disappears because its tombstone shadowed c equals 7 and no older segment remains",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Compaction: merge segments, newest wins, drop tombstones",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "sl0",
+   "x": 40,
+   "y": 66,
+   "text": "segment 3 (newest)",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "c00",
+   "x": 220,
+   "y": 56,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "b = 9",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c01",
+   "x": 330,
+   "y": 56,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "c = DEL",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "sl1",
+   "x": 40,
+   "y": 126,
+   "text": "segment 2",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "c10",
+   "x": 220,
+   "y": 116,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "a = 5",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c11",
+   "x": 330,
+   "y": 116,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "c = 7",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "sl2",
+   "x": 40,
+   "y": 186,
+   "text": "segment 1 (oldest)",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "c20",
+   "x": 220,
+   "y": 176,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "a = 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c21",
+   "x": 330,
+   "y": 176,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "b = 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c22",
+   "x": 440,
+   "y": 176,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "d = 4",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m",
+   "x": 400,
+   "y": 240,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "ml",
+   "x": 40,
+   "y": 296,
+   "text": "merged (one sequential pass over each segment):",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "o0",
+   "x": 220,
+   "y": 320,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "a = 5",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "o1",
+   "x": 330,
+   "y": 320,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "b = 9",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "o2",
+   "x": 440,
+   "y": 320,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "d = 4",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "why",
+   "x": 40,
+   "y": 376,
+   "text": "c is gone entirely: its tombstone shadowed c = 7, and no older segment remains for it to shadow.\nOrder of publishing: write the new segment, sync, replace MANIFEST, then delete the old files.",
+   "fontSize": 14
+  }
+ ]
+}

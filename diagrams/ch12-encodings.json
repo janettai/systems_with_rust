@@ -1,0 +1,233 @@
+{
+ "title": "Top: the u32 0x01020304 stored big-endian as bytes 01 02 03 04, which rkv uses, and little-endian as 04 03 02 01; reading big-endian bytes as little-endian gives 0x04030201. Bottom: the LEB128 varint for 300 is two bytes, 0xac with the continuation bit set holding the low seven bits 44, and 0x02 holding the next seven bits 2, so 2 times 128 plus 44 is 300",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Two encoding choices: byte order and integer width",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 48,
+   "text": "u32 0x01020304",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "e00",
+   "x": 40,
+   "y": 76,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "01",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e01",
+   "x": 90,
+   "y": 76,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "02",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e02",
+   "x": 140,
+   "y": 76,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "03",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e03",
+   "x": 190,
+   "y": 76,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "04",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "el0",
+   "x": 256,
+   "y": 88,
+   "text": "big-endian (network order)   <- rkv uses this",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "e10",
+   "x": 40,
+   "y": 132,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "04",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e11",
+   "x": 90,
+   "y": 132,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "03",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e12",
+   "x": 140,
+   "y": 132,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "02",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "e13",
+   "x": 190,
+   "y": 132,
+   "width": 50,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "01",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "el1",
+   "x": 256,
+   "y": 144,
+   "text": "little-endian (x86, ARM)",
+   "fontSize": 14
+  },
+  {
+   "type": "text",
+   "id": "ew",
+   "x": 40,
+   "y": 196,
+   "text": "write big-endian, read little-endian: 0x04030201 = 67,305,985",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 40,
+   "y": 246,
+   "text": "LEB128 varint for 300 = 0b1_0010_1100: 7 bits per byte, low bits first",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "v0",
+   "x": 40,
+   "y": 276,
+   "width": 160,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "1 0101100",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "v1",
+   "x": 210,
+   "y": 276,
+   "width": 160,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "0 0000010",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "v0l",
+   "x": 40,
+   "y": 328,
+   "text": "0xac: more follows,\nlow 7 bits = 44",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "text",
+   "id": "v1l",
+   "x": 210,
+   "y": 328,
+   "text": "0x02: last byte,\nnext 7 bits = 2",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "vs",
+   "x": 400,
+   "y": 286,
+   "text": "2 x 128 + 44 = 300   (2 bytes instead of 4 or 8)",
+   "fontSize": 14,
+   "mono": true
+  }
+ ]
+}

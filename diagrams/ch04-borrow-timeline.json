@@ -1,0 +1,263 @@
+{
+ "title": "Seven lines of code beside four bars. The owner buf lives for all seven lines. The shared borrows whole and first_word live from lines 2 and 3 until line 4, overlapping each other, which is allowed. The mutable borrow tail lives on lines 5 and 6 and overlaps nothing. A dashed extension shows that using first_word on line 7 would overlap tail and be rejected",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Borrows live from creation to last use, and must not conflict",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "x": 40,
+   "y": 70,
+   "text": "1",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l0",
+   "x": 66,
+   "y": 70,
+   "text": "let mut buf = *b\"hello world!\";",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 40,
+   "y": 110,
+   "text": "2",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 66,
+   "y": 110,
+   "text": "let whole: &[u8] = &buf;",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 40,
+   "y": 150,
+   "text": "3",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 66,
+   "y": 150,
+   "text": "let first_word = &buf[..5];",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "x": 40,
+   "y": 190,
+   "text": "4",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l3",
+   "x": 66,
+   "y": 190,
+   "text": "println!(.., whole, first_word);",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "x": 40,
+   "y": 230,
+   "text": "5",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l4",
+   "x": 66,
+   "y": 230,
+   "text": "let tail = &mut buf[6..];",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n5",
+   "x": 40,
+   "y": 270,
+   "text": "6",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l5",
+   "x": 66,
+   "y": 270,
+   "text": "tail.make_ascii_uppercase();",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "n6",
+   "x": 40,
+   "y": 310,
+   "text": "7",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "l6",
+   "x": 66,
+   "y": 310,
+   "text": "println!(.., &buf);",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "h0",
+   "x": 412.26,
+   "y": 40,
+   "text": "buf (owner)",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b0",
+   "x": 440,
+   "y": 68,
+   "width": 40,
+   "height": 272,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "h1",
+   "x": 555.28,
+   "y": 40,
+   "text": "whole: &",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 570,
+   "y": 108,
+   "width": 40,
+   "height": 112,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "x": 663.58,
+   "y": 40,
+   "text": "first_word: &",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 700,
+   "y": 148,
+   "width": 40,
+   "height": 72,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "h3",
+   "x": 806.6,
+   "y": 40,
+   "text": "tail: &mut",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b3",
+   "x": 830,
+   "y": 228,
+   "width": 40,
+   "height": 72,
+   "backgroundColor": "#ffc9c9",
+   "strokeColor": "#ef4444",
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "ext",
+   "x": 700,
+   "y": 228,
+   "width": 40,
+   "height": 112,
+   "strokeStyle": "dashed",
+   "strokeColor": "#ef4444",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "extl",
+   "x": 640,
+   "y": 352,
+   "text": "if line 7 used first_word, its\nborrow would overlap tail: E0502",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "k",
+   "x": 40,
+   "y": 370,
+   "text": "shared borrows (blue) may overlap each other;\na mutable borrow (red) must overlap nothing",
+   "fontSize": 15
+  }
+ ]
+}

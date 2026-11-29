@@ -1,0 +1,216 @@
+{
+ "title": "The executor holds a ready queue of task ids and a map of tasks, each a pinned boxed future; it pops an id and polls that task, or waits in the reactor when nothing is ready. The reactor holds a mio Poll, a map from socket token to read and write wakers, and a timer heap. When a task's I/O would block, it leaves its waker with the reactor; when the kernel reports the socket ready, the reactor calls the waker, which pushes the task id back onto the ready queue",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "tiny: an executor, a reactor, and wakers between them",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "ex",
+   "x": 40,
+   "y": 50,
+   "width": 340,
+   "height": 300,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "exl",
+   "x": 54,
+   "y": 58,
+   "text": "executor (block_on)",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "rq",
+   "x": 60,
+   "y": 94,
+   "width": 300,
+   "height": 44,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "ready queue: [7, 2]",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "tm",
+   "x": 60,
+   "y": 160,
+   "width": 300,
+   "height": 80,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "tasks: id -> Pin<Box<dyn Future>>\n(each one a state machine)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pl",
+   "x": 60,
+   "y": 266,
+   "width": 300,
+   "height": 60,
+   "backgroundColor": "#ffffff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "pop an id, poll that task\n(nothing ready? -> reactor_wait)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "re",
+   "x": 560,
+   "y": 50,
+   "width": 340,
+   "height": 300,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "rel",
+   "x": 574,
+   "y": 58,
+   "text": "reactor",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "mio",
+   "x": 580,
+   "y": 94,
+   "width": 300,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "mio::Poll (kqueue / epoll)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "io",
+   "x": 580,
+   "y": 160,
+   "width": 300,
+   "height": 60,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "token -> {read, write} waker",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "ti",
+   "x": 580,
+   "y": 240,
+   "width": 300,
+   "height": 60,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "timer heap -> waker",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 360,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     -10
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#8b5cf6",
+   "label": {
+    "text": "want(token, waker)",
+    "fontSize": 14,
+    "strokeColor": "#6d28d9"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 580,
+   "y": 116,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "label": {
+    "text": "wake(): push id",
+    "fontSize": 14,
+    "strokeColor": "#15803d"
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 372,
+   "text": "A Waker is just \"put task N back on the ready queue\". Futures leave wakers with the reactor\nwhen they can't progress; the reactor calls them when the kernel says a socket or timer is ready.",
+   "fontSize": 14
+  }
+ ]
+}

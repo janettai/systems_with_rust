@@ -1,0 +1,181 @@
+{
+ "title": "Before the move, variable a holds Fd(3), which refers to an open file in the kernel. After let b = a, b holds Fd(3) and refers to the same open file, while a is marked moved: the compiler forbids using it and will not drop it",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "A move copies the bits and hands over the duty to close",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "x": 60,
+   "y": 52,
+   "text": "let a = Fd::open(...)?;",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "a1",
+   "x": 60,
+   "y": 86,
+   "width": 160,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "a: Fd(3)",
+    "fontSize": 16,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k1",
+   "x": 60,
+   "y": 206,
+   "width": 280,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel: open file\nch03-a.txt",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "aa1",
+   "x": 140,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     76
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "x": 440,
+   "y": 52,
+   "text": "let b = a;",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "a2",
+   "x": 440,
+   "y": 86,
+   "width": 160,
+   "height": 44,
+   "strokeStyle": "dashed",
+   "strokeColor": "#adb5bd",
+   "label": {
+    "text": "a: (moved)",
+    "fontSize": 16,
+    "mono": true,
+    "strokeColor": "#757575"
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 440,
+   "y": 140,
+   "text": "unusable, never dropped",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 640,
+   "y": 86,
+   "width": 160,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "b: Fd(3)",
+    "fontSize": 16,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k2",
+   "x": 440,
+   "y": 206,
+   "width": 360,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel: open file\nch03-a.txt",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ab2",
+   "x": 720,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     76
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "mv",
+   "x": 360,
+   "y": 108,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 60,
+   "y": 290,
+   "text": "Exactly one owner at a time, so exactly one close.\nAfter the move only b's drop calls close(3).",
+   "fontSize": 15
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "title": "Bitcask keeps every key in an in-memory map, the keydir, pointing to the segment and offset of its latest value in append-only log files on disk. A get is one index lookup and one read, but memory grows with the number of keys and recovery must read every segment to rebuild the keydir",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Bitcask: every key in memory, values in append-only logs",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "mem",
+   "x": 40,
+   "y": 50,
+   "width": 330,
+   "height": 260,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "meml",
+   "x": 54,
+   "y": 58,
+   "text": "memory: BTreeMap (the keydir)",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "k0",
+   "x": 60,
+   "y": 90,
+   "width": 120,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "apple",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "l0",
+   "x": 180,
+   "y": 90,
+   "width": 170,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "seg 1, off 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k1",
+   "x": 60,
+   "y": 140,
+   "width": 120,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "banana",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "l1",
+   "x": 180,
+   "y": 140,
+   "width": 170,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "seg 2, off 64",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k2",
+   "x": 60,
+   "y": 190,
+   "width": 120,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "cherry",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "l2",
+   "x": 180,
+   "y": 190,
+   "width": 170,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "seg 2, off 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "k3",
+   "x": 60,
+   "y": 240,
+   "width": 120,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "...",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "l3",
+   "x": 180,
+   "y": 240,
+   "width": 170,
+   "height": 38,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "300,000 entries",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "disk",
+   "x": 470,
+   "y": 50,
+   "width": 390,
+   "height": 260,
+   "backgroundColor": "#fff4e6",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "dl",
+   "x": 484,
+   "y": 58,
+   "text": "disk: segments (append-only)",
+   "fontSize": 15,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 490,
+   "y": 90,
+   "width": 350,
+   "height": 50,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00000001.log: apple=1, banana=1 (old)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 490,
+   "y": 160,
+   "width": 350,
+   "height": 50,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "00000002.log: cherry=3, banana=2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p0",
+   "x": 350,
+   "y": 109,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "p1",
+   "x": 350,
+   "y": 159,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     26
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "p2",
+   "x": 350,
+   "y": 209,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "pros",
+   "x": 40,
+   "y": 330,
+   "text": "+ get = one index lookup + one pread (0.6 us)\n- memory grows with the number of keys (24.8 MB for 300,000)\n- recovery reads every segment to rebuild the keydir (53 ms here; minutes at scale)",
+   "fontSize": 14
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "title": "Two writers to one file. Without O_APPEND the file ends up containing only writer-2 line A and writer-2 line B, because both handles started at offset 0 and writer-2 overwrote writer-1. With O_APPEND the file contains all four lines interleaved in order",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Two writers: private offsets overwrite, O_APPEND interleaves",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l",
+   "x": 40,
+   "y": 52,
+   "text": "without O_APPEND: each handle has its own offset, both start at 0",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "lf0",
+   "x": 40,
+   "y": 84,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "writer-2 line A",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "lf1",
+   "x": 190,
+   "y": 84,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "writer-2 line B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "x": 40,
+   "y": 138,
+   "text": "writer-1's lines were written first, at offsets 0 and 16,\nthen writer-2 wrote at its own offsets 0 and 16 on top of them",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "r",
+   "x": 40,
+   "y": 206,
+   "text": "with O_APPEND: every write first moves to the current end, atomically",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "rf0",
+   "x": 40,
+   "y": 238,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "writer-1 line A",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rf1",
+   "x": 190,
+   "y": 238,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "writer-2 line A",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rf2",
+   "x": 340,
+   "y": 238,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "writer-1 line B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rf3",
+   "x": 490,
+   "y": 238,
+   "width": 150,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "writer-2 line B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "ro",
+   "x": 40,
+   "y": 292,
+   "text": "nothing lost; this is how log files must be opened",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  }
+ ]
+}

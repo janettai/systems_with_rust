@@ -1,0 +1,433 @@
+{
+ "title": "A 10,000-byte buffer drawn as ten 1000-byte blocks, each labeled with the write call that sent it: calls 1, 2, 4, 5, 7, 8, 10, 11, 13 and 14. Red markers show calls 3, 6, 9 and 12, which returned Interrupted and were retried. A single write call would have sent only the first block",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "write_all over a writer that takes 1000 bytes at a time",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "x": 60,
+   "y": 50,
+   "text": "buf: 10,000 bytes",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 60,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#1",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o0",
+   "x": 56,
+   "y": 132,
+   "text": "0",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 120,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#2",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o1",
+   "x": 116,
+   "y": 132,
+   "text": "1000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 180,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#4",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o2",
+   "x": 176,
+   "y": 132,
+   "text": "2000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 240,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#5",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o3",
+   "x": 236,
+   "y": 132,
+   "text": "3000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 300,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#7",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o4",
+   "x": 296,
+   "y": 132,
+   "text": "4000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s5",
+   "x": 360,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#8",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o5",
+   "x": 356,
+   "y": 132,
+   "text": "5000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s6",
+   "x": 420,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#10",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o6",
+   "x": 416,
+   "y": 132,
+   "text": "6000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s7",
+   "x": 480,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#11",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o7",
+   "x": 476,
+   "y": 132,
+   "text": "7000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s8",
+   "x": 540,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#13",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o8",
+   "x": 536,
+   "y": 132,
+   "text": "8000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "s9",
+   "x": 600,
+   "y": 78,
+   "width": 60,
+   "height": 48,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "#14",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o9",
+   "x": 596,
+   "y": 132,
+   "text": "9000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "oend",
+   "x": 646,
+   "y": 132,
+   "text": "10000",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "int0",
+   "x": 180,
+   "y": 72,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     64
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "intl0",
+   "x": 166,
+   "y": 166,
+   "text": "#3",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "line",
+   "id": "int1",
+   "x": 300,
+   "y": 72,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     64
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "intl1",
+   "x": 286,
+   "y": 166,
+   "text": "#6",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "line",
+   "id": "int2",
+   "x": 420,
+   "y": 72,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     64
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "intl2",
+   "x": 406,
+   "y": 166,
+   "text": "#9",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "line",
+   "id": "int3",
+   "x": 540,
+   "y": 72,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     64
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "intl3",
+   "x": 526,
+   "y": 166,
+   "text": "#12",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "intk",
+   "x": 60,
+   "y": 194,
+   "text": "red: calls #3, #6, #9, #12 returned Interrupted, retried with the same slice",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "loop",
+   "x": 60,
+   "y": 232,
+   "text": "each success: buf = &buf[n..]   (the kernel took n bytes; the rest is still ours)",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "text",
+   "id": "naive",
+   "x": 60,
+   "y": 270,
+   "text": "a single write() call stops after the first green block: 1000 of 10,000 bytes",
+   "fontSize": 15,
+   "strokeColor": "#343a40"
+  }
+ ]
+}

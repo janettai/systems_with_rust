@@ -1,0 +1,242 @@
+{
+ "title": "Two panels. Naive: the supervisor is killed by SIGTERM, and its two sleep children are re-parented to PID 1 and keep running as orphans. Forwarding: the supervisor catches SIGTERM, sends SIGTERM to each child, waits for them, and exits 0",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Signals go to one process, not to its children",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "lh",
+   "x": 40,
+   "y": 50,
+   "text": "naive: supervisor dies on SIGTERM",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "sv",
+   "x": 40,
+   "y": 80,
+   "width": 200,
+   "height": 50,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "supervisor (killed)",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#757575"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 40,
+   "y": 180,
+   "width": 95,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "label": {
+    "text": "sleep 30",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 145,
+   "y": 180,
+   "width": 95,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "label": {
+    "text": "sleep 30",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "init",
+   "x": 40,
+   "y": 270,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "label": {
+    "text": "PID 1 (launchd / init)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "i1",
+   "x": 87,
+   "y": 224,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     30,
+     46
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "i2",
+   "x": 192,
+   "y": 224,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -30,
+     46
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "on",
+   "x": 40,
+   "y": 326,
+   "text": "children re-parented to PID 1,\nstill running: orphans",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "rh",
+   "x": 420,
+   "y": 50,
+   "text": "forwarding: catch SIGTERM, pass it on, wait",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "sv2",
+   "x": 420,
+   "y": 80,
+   "width": 240,
+   "height": 50,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "supervisor (handler set)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "d1",
+   "x": 420,
+   "y": 180,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "sleep 30",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "d2",
+   "x": 550,
+   "y": 180,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "sleep 30",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "k1",
+   "x": 500,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -25,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444",
+   "label": {
+    "text": "SIGTERM",
+    "fontSize": 14,
+    "strokeColor": "#b91c1c"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "k2",
+   "x": 580,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     25,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "text",
+   "id": "rn",
+   "x": 420,
+   "y": 240,
+   "text": "wait() for each child,\nthen exit 0: nothing left behind",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 380,
+   "text": "The same thing bit this book's own rkv tests: `kill -TERM` sent to `cargo run` never reached the server it had started.",
+   "fontSize": 14
+  }
+ ]
+}

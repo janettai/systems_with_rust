@@ -1,0 +1,277 @@
+{
+ "title": "Two threads increment a shared count of 5. Thread A loads 5, thread B loads 5, A adds 1 to get 6, B adds 1 to get 6, A stores 6, then B stores 6. Two increments produce a single change, so one update is lost",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "How `count += 1` loses updates when two threads race",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "ha",
+   "x": 40,
+   "y": 52,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "thread A",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "hm",
+   "x": 320,
+   "y": 52,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "count in memory",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "hb",
+   "x": 560,
+   "y": 52,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "thread B",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "la",
+   "x": 140,
+   "y": 92,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "line",
+   "id": "lm",
+   "x": 400,
+   "y": 92,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "line",
+   "id": "lb",
+   "x": 660,
+   "y": 92,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 40,
+   "y": 106,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#2563eb",
+   "roughness": 0,
+   "label": {
+    "text": "load 5 into a register",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 560,
+   "y": 146,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#b45309",
+   "roughness": 0,
+   "label": {
+    "text": "load 5 into a register",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 40,
+   "y": 186,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#2563eb",
+   "roughness": 0,
+   "label": {
+    "text": "add 1 -> 6",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 560,
+   "y": 226,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#b45309",
+   "roughness": 0,
+   "label": {
+    "text": "add 1 -> 6",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 40,
+   "y": 266,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#2563eb",
+   "roughness": 0,
+   "label": {
+    "text": "store 6",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s5",
+   "x": 560,
+   "y": 306,
+   "width": 200,
+   "height": 30,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#b45309",
+   "roughness": 0,
+   "label": {
+    "text": "store 6",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m0",
+   "x": 360,
+   "y": 106,
+   "width": 80,
+   "height": 30,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "5",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m1",
+   "x": 360,
+   "y": 266,
+   "width": 80,
+   "height": 30,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "6",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m2",
+   "x": 360,
+   "y": 306,
+   "width": 80,
+   "height": 30,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "6",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "res",
+   "x": 40,
+   "y": 360,
+   "text": "Two increments, one effect: B's store overwrites A's. With 8 threads x 1,000,000\nincrements, 78-84% were lost (1.3 to 1.8 million instead of 8 million).",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  }
+ ]
+}

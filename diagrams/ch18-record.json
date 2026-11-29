@@ -1,0 +1,238 @@
+{
+ "title": "An rkv log record: a 4-byte crc, a flags byte, 4-byte key and value lengths, then the key and value bytes, with the crc covering everything after itself. After a crash mid-append the newest segment ends with a torn record; replay reads each record and checks its crc, truncates a bad record at the end of the newest segment, and refuses to open if a bad record appears in an older segment",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "rkv's log record, and how recovery reads it",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "f0",
+   "x": 40,
+   "y": 60,
+   "width": 184,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "crc",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f1",
+   "x": 224,
+   "y": 60,
+   "width": 46,
+   "height": 40,
+   "backgroundColor": "#d0bfff",
+   "roughness": 0,
+   "label": {
+    "text": "flags",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f2",
+   "x": 270,
+   "y": 60,
+   "width": 184,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "key_len",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f3",
+   "x": 454,
+   "y": 60,
+   "width": 184,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "val_len",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f4",
+   "x": 638,
+   "y": 60,
+   "width": 138,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "key",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f5",
+   "x": 776,
+   "y": 60,
+   "width": 184,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "value",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "line",
+   "id": "cov",
+   "x": 227,
+   "y": 110,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     730,
+     0
+    ]
+   ],
+   "strokeColor": "#b91c1c",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "startArrowhead": "bar",
+   "endArrowhead": "bar"
+  },
+  {
+   "type": "text",
+   "id": "covl",
+   "x": 224,
+   "y": 118,
+   "text": "crc32 covers all of this",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 40,
+   "y": 170,
+   "text": "the newest segment after a crash mid-append:",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "r0",
+   "x": 40,
+   "y": 198,
+   "width": 146,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "record 1: crc ok",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r1",
+   "x": 190,
+   "y": 198,
+   "width": 146,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "record 2: crc ok",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r2",
+   "x": 340,
+   "y": 198,
+   "width": 146,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "record 3: crc ok",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r3",
+   "x": 490,
+   "y": 198,
+   "width": 146,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "record 4: crc ok",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "torn",
+   "x": 640,
+   "y": 198,
+   "width": 90,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "strokeStyle": "dashed",
+   "strokeColor": "#ef4444",
+   "roughness": 0,
+   "label": {
+    "text": "torn",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "rec",
+   "x": 40,
+   "y": 252,
+   "text": "replay: read header, read body, check crc. First bad record in the NEWEST segment = torn tail:\ntruncate there (it was never acknowledged). A bad record in an OLDER segment = real corruption: refuse.",
+   "fontSize": 14
+  },
+  {
+   "type": "text",
+   "id": "res",
+   "x": 40,
+   "y": 300,
+   "text": "measured: tail cut by 20 bytes -> 99 of 100 keys, key099 gone; one flipped bit in segment 1 -> open fails",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  }
+ ]
+}

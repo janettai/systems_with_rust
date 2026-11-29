@@ -1,0 +1,406 @@
+{
+ "title": "An ownership tree rooted at server, which owns a listener (fd 3), a Vec of two connections, and a buffered log file (fd 4). Each connection owns a stream (fds 5 and 6) and a heap buffer. Dropping server drops everything below it exactly once",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Dropping the root drops the whole tree, each part once",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "srv",
+   "x": 330,
+   "y": 56,
+   "width": 200,
+   "height": 56,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "server: Server",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "lst",
+   "x": 40,
+   "y": 160,
+   "width": 250,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "listener: TcpListener\n(fd 3)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "cns",
+   "x": 330,
+   "y": 160,
+   "width": 200,
+   "height": 56,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "conns: Vec<Conn>",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "log",
+   "x": 570,
+   "y": 160,
+   "width": 270,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "log: BufWriter<File>\n(fd 4 + heap buffer)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 210,
+   "y": 270,
+   "width": 160,
+   "height": 56,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "conns[0]: Conn",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 490,
+   "y": 270,
+   "width": 160,
+   "height": 56,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "conns[1]: Conn",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 130,
+   "y": 380,
+   "width": 150,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "stream (fd 5)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 300,
+   "y": 380,
+   "width": 150,
+   "height": 56,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "buf: Vec<u8>\n(heap)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 470,
+   "y": 380,
+   "width": 150,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "stream (fd 6)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 640,
+   "y": 380,
+   "width": 150,
+   "height": 56,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "buf: Vec<u8>\n(heap)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "esrvlst",
+   "x": 430.0,
+   "y": 112,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -265.0,
+     48
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "esrvcns",
+   "x": 430.0,
+   "y": 112,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0,
+     48
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "esrvlog",
+   "x": 430.0,
+   "y": 112,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     275.0,
+     48
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ecnsc1",
+   "x": 430.0,
+   "y": 216,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -140.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ecnsc2",
+   "x": 430.0,
+   "y": 216,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ec1s1",
+   "x": 290.0,
+   "y": 326,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -85.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ec1b1",
+   "x": 290.0,
+   "y": 326,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     85.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ec2s2",
+   "x": 570.0,
+   "y": 326,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -25.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "ec2b2",
+   "x": 570.0,
+   "y": 326,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     145.0,
+     54
+    ]
+   ],
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "k1",
+   "x": 40,
+   "y": 470,
+   "width": 20,
+   "height": 20,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "k1t",
+   "x": 68,
+   "y": 470,
+   "text": "owns a descriptor",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "k2",
+   "x": 230,
+   "y": 470,
+   "width": 20,
+   "height": 20,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "k2t",
+   "x": 258,
+   "y": 470,
+   "text": "owns heap memory",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "k3",
+   "x": 420,
+   "y": 470,
+   "width": 20,
+   "height": 20,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "k3t",
+   "x": 448,
+   "y": 470,
+   "text": "owns other owners",
+   "fontSize": 14
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 508,
+   "text": "drop order: fields in declaration order, Vec elements in index order,\neach subtree finished before the next. 4 closes and 4 frees (incl. the Vec and BufWriter buffers), none twice.",
+   "fontSize": 15
+  }
+ ]
+}

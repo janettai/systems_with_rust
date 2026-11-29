@@ -1,0 +1,213 @@
+{
+ "title": "The workspace and lock file go into a build stage based on rust 1.100 alpine, which runs cargo build with the release-lto profile and produces a statically linked musl binary of 2.1 megabytes. That binary ships three ways: a 3 megabyte image built from scratch running as user 65534 with a data volume, a systemd unit using DynamicUser, StateDirectory and sandboxing with exposure score 1.1, and a launchd agent on macOS that restarts on crash. The contract is the same everywhere: SIGTERM drains for the shutdown grace period, which is shorter than the supervisor stop timeout; logs go to stderr and metrics to port 9090; all state is in one directory; configuration comes from flags or RKV environment variables.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "From source to a running service",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "src",
+   "x": 40,
+   "y": 70,
+   "width": 170,
+   "height": 60,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "code/ workspace\n+ Cargo.lock",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b",
+   "x": 270,
+   "y": 60,
+   "width": 240,
+   "height": 80,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "build stage\nrust:1.100-alpine\ncargo build --profile release-lto",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "bin",
+   "x": 570,
+   "y": 70,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "rkv: static musl ELF\n2.1 MB, no libc needed",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 210,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 510,
+   "y": 100,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "img",
+   "x": 820,
+   "y": 40,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "FROM scratch image: 3 MB\nuser 65534, VOLUME /data",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sd",
+   "x": 820,
+   "y": 130,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "systemd unit\nDynamicUser, StateDirectory,\nsandbox: exposure 1.1",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "ld",
+   "x": 820,
+   "y": 220,
+   "width": 230,
+   "height": 60,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "launchd agent (macOS)\nKeepAlive on crash",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 770,
+   "y": 95,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     -20
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 770,
+   "y": 105,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     60
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 770,
+   "y": 115,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     135
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "n",
+   "x": 40,
+   "y": 190,
+   "text": "Same contract everywhere:\n\u2022 SIGTERM \u2192 drain for --shutdown-grace (5 s) < the supervisor's stop timeout\n\u2022 logs on stderr, metrics on :9090\n\u2022 all state in one directory; config from flags or RKV_* variables",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

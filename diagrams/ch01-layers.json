@@ -1,0 +1,304 @@
+{
+ "title": "One println!, five layers: your code, Rust std, libc, the system call boundary, the kernel, and hardware",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "One println!, five layers",
+   "fontSize": 24
+  },
+  {
+   "type": "rectangle",
+   "id": "uz",
+   "x": 20,
+   "y": 40,
+   "width": 740,
+   "height": 284,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 45,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "uzl",
+   "x": 36,
+   "y": 48,
+   "text": "USER SPACE: your process, unprivileged",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 40,
+   "y": 80,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Your code (main.rs)",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 392,
+   "y": 96,
+   "text": "println!(\"hello\");",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 200,
+   "y": 136,
+   "width": 0,
+   "height": 28,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     28
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 40,
+   "y": 164,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#d0bfff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Rust std",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 392,
+   "y": 172,
+   "text": "format into stdout's buffer;\nflush at newline -> write",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 200,
+   "y": 220,
+   "width": 0,
+   "height": 28,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     28
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "id": "b3",
+   "x": 40,
+   "y": 248,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "libc (glibc / libSystem)",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "x": 392,
+   "y": 256,
+   "text": "write(1, ptr, 6)\nsets errno on failure",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "line",
+   "id": "bnd",
+   "x": 20,
+   "y": 360,
+   "width": 740,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     740,
+     0
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "system call boundary",
+    "fontSize": 16,
+    "strokeColor": "#b91c1c"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 200,
+   "y": 304,
+   "width": 0,
+   "height": 84,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     104
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "trap",
+   "x": 212,
+   "y": 327,
+   "text": "trap: syscall / svc",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "kz",
+   "x": 20,
+   "y": 376,
+   "width": 740,
+   "height": 104,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 45,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "kzl",
+   "x": 596,
+   "y": 384,
+   "text": "KERNEL: privileged",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "b4",
+   "x": 40,
+   "y": 408,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Kernel",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "x": 392,
+   "y": 416,
+   "text": "check fd 1, copy 6 bytes\nout of your memory",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 200,
+   "y": 464,
+   "width": 0,
+   "height": 36,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     36
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "id": "b5",
+   "x": 40,
+   "y": 500,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Hardware",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "text",
+   "id": "n5",
+   "x": 392,
+   "y": 518,
+   "text": "pixels in your terminal",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#343a40"
+  }
+ ]
+}

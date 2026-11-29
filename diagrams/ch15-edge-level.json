@@ -1,0 +1,431 @@
+{
+ "title": "A hundred bytes arrive and the handler reads 16 bytes per event. With level-triggered readiness, as in poll, the descriptor keeps reporting readable while data remains, so seven events read all 100 bytes. With edge-triggered readiness, as in kqueue with EV_CLEAR, epoll with EPOLLET, or mio, there is one event for the arrival, so 16 bytes are read and 84 stay stuck until more data arrives",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "100 bytes arrive; the handler reads 16 per event",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l0",
+   "x": 40,
+   "y": 56,
+   "text": "level-triggered (poll): \"readable\" while unread data remains",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "c00",
+   "x": 40,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e00",
+   "x": 60,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c01",
+   "x": 130,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e01",
+   "x": 150,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c02",
+   "x": 220,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e02",
+   "x": 240,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c03",
+   "x": 310,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e03",
+   "x": 330,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c04",
+   "x": 400,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e04",
+   "x": 420,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c05",
+   "x": 490,
+   "y": 86,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e05",
+   "x": 510,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c06",
+   "x": 580,
+   "y": 86,
+   "width": 40,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "4 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e06",
+   "x": 600,
+   "y": 146,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "text",
+   "id": "r0",
+   "x": 690,
+   "y": 96,
+   "text": "7 events: all 100 bytes read",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 186,
+   "text": "edge-triggered (kqueue EV_CLEAR, epoll EPOLLET, mio): \"became readable\"",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "c10",
+   "x": 40,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e10",
+   "x": 60,
+   "y": 276,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -24
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "c11",
+   "x": 130,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c12",
+   "x": 220,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c13",
+   "x": 310,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c14",
+   "x": 400,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c15",
+   "x": 490,
+   "y": 216,
+   "width": 86.0,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "16 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c16",
+   "x": 580,
+   "y": 216,
+   "width": 40,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "4 B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "r1",
+   "x": 690,
+   "y": 226,
+   "text": "1 event: 16 bytes read, 84 stuck until more data arrives",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 330,
+   "text": "With edge-triggered readiness, always read (and write, and accept) until WouldBlock.",
+   "fontSize": 15
+  }
+ ]
+}

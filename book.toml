@@ -1,0 +1,15 @@
+[book]
+title = "Systems Programming and Engineering from First Principles in Rust"
+authors = ["Course authors"]
+description = "A systems-first Rust curriculum: from processes and bytes to a durable, concurrent, observable storage server"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "ayu"
+no-section-label = true

@@ -1,0 +1,125 @@
+{
+ "title": "A two by two grid. Send and Sync: i32, String, Vec, Arc of Send plus Sync types, Mutex, AtomicU64, and shared references to Sync types. Send but not Sync: Cell, RefCell, mpsc Receiver, which can be moved but not shared. Sync but not Send: MutexGuard, which must be unlocked on the thread that locked it. Neither: Rc and raw pointers, which stay on their thread",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Send: can be moved to another thread.  Sync: can be shared (&T) between threads.",
+   "fontSize": 19
+  },
+  {
+   "type": "text",
+   "id": "cs",
+   "x": 330,
+   "y": 50,
+   "text": "Sync",
+   "fontSize": 16,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "cns",
+   "x": 620,
+   "y": 50,
+   "text": "not Sync",
+   "fontSize": 16,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "rs",
+   "x": 40,
+   "y": 130,
+   "text": "Send",
+   "fontSize": 16,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "rns",
+   "x": 40,
+   "y": 300,
+   "text": "not Send",
+   "fontSize": 16,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "q1",
+   "x": 200,
+   "y": 80,
+   "width": 280,
+   "height": 150,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "i32, String, Vec<T>\nArc<T>  (T: Send + Sync)\nMutex<T>, AtomicU64\n&T where T: Sync",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q2",
+   "x": 500,
+   "y": 80,
+   "width": 280,
+   "height": 150,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Cell<T>, RefCell<T>\nmpsc::Receiver<T>\n\nmove it, don't share it",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q3",
+   "x": 200,
+   "y": 250,
+   "width": 280,
+   "height": 150,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "MutexGuard<'_, T>\n\nshare it, but it must be\nunlocked where it was locked",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q4",
+   "x": 500,
+   "y": 250,
+   "width": 280,
+   "height": 150,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Rc<T>\n*const T, *mut T\n\nstays on its thread",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 420,
+   "text": "Both are auto traits: a struct is Send/Sync exactly when all its fields are. thread::spawn requires\nF: Send + 'static, so a closure capturing an Rc or a &RefCell simply doesn't compile.",
+   "fontSize": 14
+  }
+ ]
+}

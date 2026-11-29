@@ -1,0 +1,217 @@
+{
+ "title": "The fuzzing loop. The fuzzer picks an input from its corpus, mutates it, and runs the instrumented target, which records which code edges ran and what values were compared. If the input covered new edges, it is added to the corpus. If the target panics, runs out of memory or triggers a sanitizer, the input is saved to the artifacts directory. Because comparisons are traced, a check against a magic number like RKVS teaches the fuzzer to write those bytes, which random inputs would almost never do.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Coverage-guided fuzzing: keep the inputs that reach new code",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "corpus",
+   "x": 40,
+   "y": 80,
+   "width": 180,
+   "height": 70,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "corpus\n(interesting inputs)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "mut",
+   "x": 300,
+   "y": 80,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#dbe4ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "pick one, mutate\n(flip, insert, splice,\ncopy dictionary words)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "run",
+   "x": 580,
+   "y": 80,
+   "width": 220,
+   "height": 70,
+   "backgroundColor": "#fff3bf",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "run the target\n(instrumented build:\ncounts edges, logs compares)",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 220,
+   "y": 115,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 500,
+   "y": 115,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "rectangle",
+   "id": "new",
+   "x": 580,
+   "y": 230,
+   "width": 220,
+   "height": 56,
+   "backgroundColor": "#d3f9d8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "new edges covered?",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 690,
+   "y": 150,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     80
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 580,
+   "y": 258,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -450,
+     0
+    ],
+    [
+     -450,
+     -108
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "label": {
+    "text": "yes: add to corpus",
+    "fontSize": 14,
+    "strokeColor": "#15803d"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "crash",
+   "x": 880,
+   "y": 80,
+   "width": 190,
+   "height": 70,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "panic, OOM, ASan error\n\u2192 save input to\nartifacts/",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 800,
+   "y": 105,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "cmp",
+   "x": 40,
+   "y": 330,
+   "text": "Compares are traced too: when the target checks a footer against \"RKVS\",\nthe fuzzer sees both operands and tries writing \"RKVS\" into its inputs.\nRandom bytes would match a 4-byte magic once in 4.3 billion tries.",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "x": 815,
+   "y": 248,
+   "text": "no: discard",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

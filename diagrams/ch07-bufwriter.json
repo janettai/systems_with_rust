@@ -1,0 +1,560 @@
+{
+ "title": "Two panels. On the left, every small piece written by writeln goes straight down to the kernel as its own system call: 311,105 calls in 435 milliseconds. On the right, pieces collect in an 8 KiB BufWriter buffer, which is written to the kernel only when full: 343 calls in 2.8 milliseconds, for the same file",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Many small writes vs one buffered write",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "x": 40,
+   "y": 52,
+   "text": "direct: every write! piece is a system call",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "u1",
+   "x": 40,
+   "y": 80,
+   "width": 380,
+   "height": 60,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "p0",
+   "x": 54,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa0",
+   "x": 70,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p1",
+   "x": 94,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa1",
+   "x": 110,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p2",
+   "x": 134,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa2",
+   "x": 150,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p3",
+   "x": 174,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa3",
+   "x": 190,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p4",
+   "x": 214,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa4",
+   "x": 230,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p5",
+   "x": 254,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa5",
+   "x": 270,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p6",
+   "x": 294,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa6",
+   "x": 310,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p7",
+   "x": 334,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa7",
+   "x": 350,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "rectangle",
+   "id": "p8",
+   "x": 374,
+   "y": 94,
+   "width": 32,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "pa8",
+   "x": 390,
+   "y": 126,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444"
+  },
+  {
+   "type": "line",
+   "id": "b1",
+   "x": 40,
+   "y": 160,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     380,
+     0
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "k1",
+   "x": 40,
+   "y": 184,
+   "width": 380,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel: 311,105 write calls, 435 ms",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "x": 480,
+   "y": 52,
+   "text": "BufWriter: pieces collect in an 8 KiB buffer",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "u2",
+   "x": 480,
+   "y": 80,
+   "width": 380,
+   "height": 60,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q0",
+   "x": 494,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q1",
+   "x": 524,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q2",
+   "x": 554,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q3",
+   "x": 584,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q4",
+   "x": 614,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q5",
+   "x": 644,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q6",
+   "x": 674,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "q7",
+   "x": 704,
+   "y": 94,
+   "width": 26,
+   "height": 32,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0
+  },
+  {
+   "type": "arrow",
+   "id": "qb",
+   "x": 734,
+   "y": 110,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "bw",
+   "x": 760,
+   "y": 90,
+   "width": 80,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "8 KiB",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "qa",
+   "x": 800,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     52
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "qal",
+   "x": 808,
+   "y": 140,
+   "text": "when\nfull",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "line",
+   "id": "b2",
+   "x": 480,
+   "y": 160,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     380,
+     0
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "k2",
+   "x": 480,
+   "y": 184,
+   "width": 380,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "kernel: 343 write calls, 2.8 ms",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 250,
+   "text": "Same 100,000 lines, same 2.8 MB file. The cost was never the bytes; it was the number of trips.",
+   "fontSize": 15
+  }
+ ]
+}

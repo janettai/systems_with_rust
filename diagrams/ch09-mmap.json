@@ -1,0 +1,328 @@
+{
+ "title": "Left, the process holds map, a one-mebibyte byte slice whose pages are backed directly by the kernel's page cache for the file on the right; reading map is a plain memory access with no read call and no copy. If the file is truncated, those pages no longer exist and the next access to map raises SIGBUS",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "A memory map: file pages appear in your address space",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "uz",
+   "x": 40,
+   "y": 50,
+   "width": 330,
+   "height": 280,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "uzl",
+   "x": 54,
+   "y": 58,
+   "text": "your process",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "map",
+   "x": 70,
+   "y": 100,
+   "width": 270,
+   "height": 150,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "mapl",
+   "x": 86,
+   "y": 110,
+   "text": "map: &[u8] (1 MiB)",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "vp0",
+   "x": 86,
+   "y": 140,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "page 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "vp1",
+   "x": 86,
+   "y": 164,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "page 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "vp2",
+   "x": 86,
+   "y": 188,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "page 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "vp3",
+   "x": 86,
+   "y": 212,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "...",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "kz",
+   "x": 470,
+   "y": 50,
+   "width": 330,
+   "height": 280,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "kzl",
+   "x": 484,
+   "y": 58,
+   "text": "kernel: page cache for ch09-mapped.bin",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "pp0",
+   "x": 500,
+   "y": 140,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "file page 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "pa0",
+   "x": 324,
+   "y": 152,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     176,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "pp1",
+   "x": 500,
+   "y": 164,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "file page 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "pa1",
+   "x": 324,
+   "y": 176,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     176,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "pp2",
+   "x": 500,
+   "y": 188,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "file page 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "pa2",
+   "x": 324,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     176,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "pp3",
+   "x": 500,
+   "y": 212,
+   "width": 238,
+   "height": 24,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "...",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "pa3",
+   "x": 324,
+   "y": 224,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     176,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 70,
+   "y": 262,
+   "text": "map[i] is a plain memory read:\nno read() call, no copy",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 500,
+   "y": 262,
+   "text": "truncate the file: these pages\nno longer exist",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "sig",
+   "x": 250,
+   "y": 350,
+   "width": 320,
+   "height": 50,
+   "backgroundColor": "#ffc9c9",
+   "strokeColor": "#ef4444",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "next access to map[0] -> SIGBUS",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 420,
+   "text": "Mmap::map is unsafe because Rust can't stop another process from changing or truncating the file:\nthe &[u8] you hold can change under you, or stop being memory at all.",
+   "fontSize": 14
+  }
+ ]
+}

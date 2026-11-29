@@ -1,0 +1,211 @@
+{
+ "title": "The rcat loop. In user space, a 64 KiB buffer. Below the system call boundary, the kernel holds the file's pages in the page cache and the object behind stdout. read copies bytes from the page cache up into the buffer; write copies them down into stdout's object. Each trip costs two kernel entries and two copies",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "One trip around the cat loop: two system calls, two copies",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "uz",
+   "x": 40,
+   "y": 50,
+   "width": 760,
+   "height": 130,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "uzl",
+   "x": 56,
+   "y": 58,
+   "text": "user space: rcat",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "buf",
+   "x": 300,
+   "y": 92,
+   "width": 240,
+   "height": 60,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "buf: Vec<u8>\n(64 KiB)",
+    "fontSize": 15,
+    "mono": true
+   }
+  },
+  {
+   "type": "line",
+   "id": "bnd",
+   "x": 40,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     760,
+     0
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "bndl",
+   "x": 620,
+   "y": 206,
+   "text": "system call boundary",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "kz",
+   "x": 40,
+   "y": 220,
+   "width": 760,
+   "height": 130,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "kzl",
+   "x": 56,
+   "y": 228,
+   "text": "kernel",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "pc",
+   "x": 80,
+   "y": 262,
+   "width": 220,
+   "height": 64,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "page cache\n(the file's pages)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "out",
+   "x": 540,
+   "y": 262,
+   "width": 220,
+   "height": 64,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "stdout's object\n(pipe, tty, /dev/null)",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "r",
+   "x": 190,
+   "y": 262,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -140
+    ],
+    [
+     110,
+     -140
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb",
+   "strokeWidth": 2,
+   "label": {
+    "text": "read(): copy in",
+    "fontSize": 14,
+    "strokeColor": "#1e40af"
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "w",
+   "x": 540,
+   "y": 122,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     110,
+     0
+    ],
+    [
+     110,
+     140
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#8b5cf6",
+   "strokeWidth": 2,
+   "label": {
+    "text": "write(): copy out",
+    "fontSize": 14,
+    "strokeColor": "#6d28d9"
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 372,
+   "text": "Bytes per trip = buffer size. Each trip costs two kernel entries plus two copies,\nso small buffers pay the fixed cost of entering the kernel over and over.",
+   "fontSize": 15
+  }
+ ]
+}

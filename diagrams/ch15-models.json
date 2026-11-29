@@ -1,0 +1,441 @@
+{
+ "title": "Left: thread per connection, where each of 2,000 threads is blocked in read on its own socket, costing 2,001 threads and 38 megabytes. Right: an event loop, where one thread blocks in kevent or epoll_wait watching all the sockets and the kernel returns a list of the ready ones, costing one thread and 2.4 megabytes",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Two ways to wait on many sockets",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 50,
+   "text": "thread per connection (chapter 11)",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "t0",
+   "x": 40,
+   "y": 80,
+   "width": 170,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "thread 1: read()",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s0",
+   "x": 260,
+   "y": 80,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a0",
+   "x": 210,
+   "y": 102,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "t1",
+   "x": 40,
+   "y": 136,
+   "width": 170,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "thread 2: read()",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 260,
+   "y": 136,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 210,
+   "y": 158,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "t2",
+   "x": 40,
+   "y": 192,
+   "width": 170,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "thread 3: read()",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 260,
+   "y": 192,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 3",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 210,
+   "y": 214,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "t3",
+   "x": 40,
+   "y": 248,
+   "width": 170,
+   "height": 44,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "... 2,000 threads",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 260,
+   "y": 248,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "...",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 210,
+   "y": 270,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "x": 40,
+   "y": 312,
+   "text": "2,001 threads, 38 MB resident,\n4 GB of stack reserved",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 460,
+   "y": 50,
+   "text": "event loop (this chapter)",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "el",
+   "x": 460,
+   "y": 150,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "1 thread:\nkevent() / epoll_wait()",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "u0",
+   "x": 740,
+   "y": 80,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "b0",
+   "x": 660,
+   "y": 180,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     -78
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "u1",
+   "x": 740,
+   "y": 136,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 2",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "b1",
+   "x": 660,
+   "y": 180,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     -22
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "u2",
+   "x": 740,
+   "y": 192,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "socket 3",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "b2",
+   "x": 660,
+   "y": 180,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     34
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "u3",
+   "x": 740,
+   "y": 248,
+   "width": 110,
+   "height": 44,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "...",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "b3",
+   "x": 660,
+   "y": 180,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     90
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "rl",
+   "x": 460,
+   "y": 250,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "ready: [socket 2]",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "rla",
+   "x": 560,
+   "y": 210,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "x": 460,
+   "y": 312,
+   "text": "1 thread, 2.4 MB resident,\nthe kernel says which are ready",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[package]
+name = "rkv-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rkv = { path = ".." }
+tempfile = "3.27.0"
+
+# Not part of the book's workspace: fuzzing needs nightly and sanitizer flags.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "request"
+path = "fuzz_targets/request.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sorted_segment"
+path = "fuzz_targets/sorted_segment.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bitcask_log"
+path = "fuzz_targets/bitcask_log.rs"
+test = false
+doc = false
+bench = false

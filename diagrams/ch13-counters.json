@@ -1,0 +1,138 @@
+{
+ "title": "Bar chart on a log scale of the time for eight threads to make a million increments each: the racy counter 1.3 to 2.3 milliseconds with a wrong answer, AtomicU64 197 to 260 milliseconds, Arc Mutex 102 to 116 milliseconds, and per-thread counting then summing 1.2 to 1.5 milliseconds",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "8 threads x 1,000,000 increments (Apple M5)",
+   "fontSize": 20
+  },
+  {
+   "type": "text",
+   "id": "l0",
+   "x": 40,
+   "y": 56,
+   "text": "racy (lying Sync)",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b0",
+   "x": 250,
+   "y": 50,
+   "width": 76.76910458247576,
+   "height": 30,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "v0",
+   "x": 336.76910458247573,
+   "y": 57,
+   "text": "1.3-2.3 ms, WRONG answer",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 100,
+   "text": "AtomicU64 (fetch_add)",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 250,
+   "y": 94,
+   "width": 384.6690416724861,
+   "height": 30,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "x": 644.6690416724862,
+   "y": 101,
+   "text": "197-260 ms",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 40,
+   "y": 144,
+   "text": "Arc<Mutex<u64>>",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 250,
+   "y": 138,
+   "width": 338.28354068098855,
+   "height": 30,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "x": 598.2835406809886,
+   "y": 145,
+   "text": "102-116 ms",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "l3",
+   "x": 40,
+   "y": 188,
+   "text": "per-thread, then sum",
+   "fontSize": 15,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "b3",
+   "x": 250,
+   "y": 182,
+   "width": 64.56578276974868,
+   "height": 30,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "v3",
+   "x": 324.5657827697487,
+   "y": 189,
+   "text": "1.2-1.5 ms",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "ax",
+   "x": 250,
+   "y": 236,
+   "text": "log scale. Contention, not locking, is the cost: avoid sharing\nthe hot variable at all, and the race-free version is the fastest.",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

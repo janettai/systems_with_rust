@@ -1,0 +1,373 @@
+{
+ "title": "Inside the kernel, the listening socket on 127.0.0.1 port 7000 has an accept queue with a backlog of 128 holding connections whose handshake is complete but not yet accepted. Each accepted connection is its own socket with a receive buffer and a send buffer. The server's descriptor table maps descriptor 3 to the listener and 4 and 5 to connections A and B",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "What the kernel holds for a listening server",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "kz",
+   "x": 40,
+   "y": 50,
+   "width": 540,
+   "height": 330,
+   "backgroundColor": "#d3f9d8",
+   "strokeColor": "#22c55e",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "kzl",
+   "x": 54,
+   "y": 58,
+   "text": "kernel",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "lst",
+   "x": 70,
+   "y": 90,
+   "width": 220,
+   "height": 50,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "listening socket\n127.0.0.1:7000",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "aq",
+   "x": 70,
+   "y": 154,
+   "text": "accept queue (backlog, 128 here)",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "rectangle",
+   "id": "q0",
+   "x": 70,
+   "y": 178,
+   "width": 50,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "conn",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q1",
+   "x": 125,
+   "y": 178,
+   "width": 50,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "conn",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q2",
+   "x": 180,
+   "y": 178,
+   "width": 50,
+   "height": 36,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "conn",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q3",
+   "x": 235,
+   "y": 178,
+   "width": 50,
+   "height": 36,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "qn",
+   "x": 70,
+   "y": 222,
+   "text": "handshake done, not yet accepted",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "ca",
+   "x": 330,
+   "y": 90,
+   "width": 220,
+   "height": 110,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "cat",
+   "x": 346,
+   "y": 98,
+   "text": "connection socket A",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "ra",
+   "x": 346,
+   "y": 126,
+   "width": 188,
+   "height": 28,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "receive buffer",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sa",
+   "x": 346,
+   "y": 160,
+   "width": 188,
+   "height": 28,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "send buffer",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "cb",
+   "x": 330,
+   "y": 220,
+   "width": 220,
+   "height": 110,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "cbt",
+   "x": 346,
+   "y": 228,
+   "text": "connection socket B",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "rb",
+   "x": 346,
+   "y": 256,
+   "width": 188,
+   "height": 28,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "receive buffer",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sb",
+   "x": 346,
+   "y": 290,
+   "width": 188,
+   "height": 28,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "send buffer",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pz",
+   "x": 640,
+   "y": 50,
+   "width": 240,
+   "height": 330,
+   "backgroundColor": "#dbe4ff",
+   "strokeColor": "#4a9eed",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "pzl",
+   "x": 654,
+   "y": 58,
+   "text": "server process: fd table",
+   "fontSize": 15,
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "f3",
+   "x": 660,
+   "y": 100,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "3  listener",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f4",
+   "x": 660,
+   "y": 150,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "4  conn A",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f5",
+   "x": 660,
+   "y": 270,
+   "width": 200,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "5  conn B",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 660,
+   "y": 120,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     -5
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 660,
+   "y": 170,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -110,
+     -25
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 660,
+   "y": 290,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -110,
+     -15
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 400,
+   "text": "accept() takes one entry off the queue and gives it a descriptor. A full queue means new\nconnections are refused or dropped. write() succeeds once bytes are in the send buffer,\nlong before the peer reads them; read() blocks while the receive buffer is empty.",
+   "fontSize": 14
+  }
+ ]
+}

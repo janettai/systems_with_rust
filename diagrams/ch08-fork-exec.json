@@ -1,0 +1,374 @@
+{
+ "title": "Three stages. The shell, pid 100, has its code and heap and descriptors 0 to 4. After fork there is a second process, pid 101, with a copy of the shell's memory and a copy of the descriptor table. After exec, pid 101 runs the echo program instead; descriptors 0 to 3 are still open, and descriptor 4, marked close-on-exec, has been closed",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "fork copies a process; exec replaces its program; descriptors survive both",
+   "fontSize": 21
+  },
+  {
+   "type": "rectangle",
+   "id": "pz",
+   "x": 40,
+   "y": 50,
+   "width": 230,
+   "height": 240,
+   "backgroundColor": "#f1f3f5",
+   "strokeColor": "#868e96",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "pn",
+   "x": 52,
+   "y": 58,
+   "text": "shell, pid 100",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "pm",
+   "x": 55,
+   "y": 86,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "code + heap:\nthe shell",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "pfh",
+   "x": 55,
+   "y": 158,
+   "text": "fd table",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "pf0",
+   "x": 55,
+   "y": 178,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "0 1 2  terminal",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pf1",
+   "x": 55,
+   "y": 204,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "3  data.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pf2",
+   "x": 55,
+   "y": 230,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "4  pipe (CLOEXEC)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fk",
+   "x": 280,
+   "y": 170,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "fork()",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1z",
+   "x": 340,
+   "y": 50,
+   "width": 230,
+   "height": 240,
+   "backgroundColor": "#f1f3f5",
+   "strokeColor": "#868e96",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "c1n",
+   "x": 352,
+   "y": 58,
+   "text": "child, pid 101",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "c1m",
+   "x": 355,
+   "y": 86,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#d0bfff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "code + heap:\ncopy of the shell",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "c1fh",
+   "x": 355,
+   "y": 158,
+   "text": "fd table",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "c1f0",
+   "x": 355,
+   "y": 178,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "0 1 2  terminal",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1f1",
+   "x": 355,
+   "y": 204,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "3  data.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1f2",
+   "x": 355,
+   "y": 230,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "4  pipe (CLOEXEC)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ex",
+   "x": 580,
+   "y": 170,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "exec",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2z",
+   "x": 640,
+   "y": 50,
+   "width": 230,
+   "height": 240,
+   "backgroundColor": "#f1f3f5",
+   "strokeColor": "#868e96",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "c2n",
+   "x": 652,
+   "y": 58,
+   "text": "child, pid 101",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "c2m",
+   "x": 655,
+   "y": 86,
+   "width": 200,
+   "height": 60,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "code + heap:\nthe echo program",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "c2fh",
+   "x": 655,
+   "y": 158,
+   "text": "fd table",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "c2f0",
+   "x": 655,
+   "y": 178,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "0 1 2  terminal",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2f1",
+   "x": 655,
+   "y": 204,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "3  data.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2f2",
+   "x": 655,
+   "y": 230,
+   "width": 200,
+   "height": 26,
+   "backgroundColor": "#ffffff",
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "label": {
+    "text": "4  (closed on exec)",
+    "fontSize": 14,
+    "mono": true,
+    "strokeColor": "#757575"
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 40,
+   "y": 306,
+   "text": "fork: new pid, memory copied (lazily,\ncopy-on-write), fd table copied: both\nprocesses share every open file description",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 640,
+   "y": 306,
+   "text": "exec: same pid, new program;\ndescriptors stay open unless\nmarked close-on-exec",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  }
+ ]
+}

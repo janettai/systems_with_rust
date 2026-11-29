@@ -1,0 +1,294 @@
+{
+ "title": "Sequence diagram with three lanes. Rust for_each calls the C function table_for_each with a trampoline function pointer and a context pointer to the closure. C calls the trampoline with the context and the key apple and value 3; the trampoline casts the context back to the closure type and calls it; the closure returns continue, 0. C calls again with banana and 7; the closure returns stop, 1; table_for_each returns 2",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Passing a Rust closure through a C callback API",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "h1",
+   "x": 40,
+   "y": 52,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Rust: for_each",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "l1",
+   "x": 140,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     380
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "h2",
+   "x": 340,
+   "y": 52,
+   "width": 200,
+   "height": 44,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "C: table_for_each",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "l2",
+   "x": 440,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     380
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "rectangle",
+   "id": "h3",
+   "x": 640,
+   "y": 52,
+   "width": 220,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "Rust: trampoline::<F>",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "line",
+   "id": "l3",
+   "x": 750,
+   "y": 96,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     380
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "arrow",
+   "id": "m1",
+   "x": 140,
+   "y": 140,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "(trampoline, &mut closure)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m2",
+   "x": 440,
+   "y": 200,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     310,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "visit(ctx, \"apple\", 3)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "t1",
+   "x": 650,
+   "y": 224,
+   "width": 200,
+   "height": 64,
+   "backgroundColor": "#e9ecef",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "cast ctx -> &mut F,\ncall closure(\"apple\", 3)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m3",
+   "x": 750,
+   "y": 310,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -310,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "0 = continue",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m4",
+   "x": 440,
+   "y": 350,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     310,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "visit(ctx, \"banana\", 7)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m5",
+   "x": 750,
+   "y": 400,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -310,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "1 = stop",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "m6",
+   "x": 440,
+   "y": 446,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -300,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "returns 2 (visited)",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 496,
+   "text": "C only sees a function pointer and a void*. The trampoline is monomorphized per closure type,\nso it knows what ctx really points to; the closure can capture and mutate anything it likes.",
+   "fontSize": 14
+  }
+ ]
+}

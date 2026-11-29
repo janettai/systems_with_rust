@@ -1,0 +1,204 @@
+{
+ "title": "Tokio's multi-threaded runtime: several worker threads, each with a local run queue, stealing work from each other; a global queue for tasks spawned from outside; an I/O driver and timer wheel acting as the reactor; and a separate blocking pool of up to 512 threads for spawn_blocking",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Tokio's multi-threaded runtime",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "rt",
+   "x": 40,
+   "y": 50,
+   "width": 820,
+   "height": 330,
+   "backgroundColor": "#f1f3f5",
+   "strokeColor": "#868e96",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "w0",
+   "x": 70,
+   "y": 80,
+   "width": 170,
+   "height": 50,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "worker thread 1",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q0",
+   "x": 70,
+   "y": 146,
+   "width": 170,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "local run queue",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "w1",
+   "x": 270,
+   "y": 80,
+   "width": 170,
+   "height": 50,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "worker thread 2",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q1",
+   "x": 270,
+   "y": 146,
+   "width": 170,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "local run queue",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "w2",
+   "x": 470,
+   "y": 80,
+   "width": 170,
+   "height": 50,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "worker thread 3",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q2",
+   "x": 470,
+   "y": 146,
+   "width": 170,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "local run queue",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "st",
+   "x": 240,
+   "y": 166,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     30,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#8b5cf6",
+   "label": {
+    "text": "steal",
+    "fontSize": 14,
+    "strokeColor": "#6d28d9"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "gq",
+   "x": 70,
+   "y": 220,
+   "width": 570,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "global queue (tokio::spawn from outside a worker)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "drv",
+   "x": 70,
+   "y": 290,
+   "width": 570,
+   "height": 60,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "I/O driver (kqueue / epoll) + timer wheel: the reactor,\nrun by whichever worker would otherwise be idle",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "bp",
+   "x": 680,
+   "y": 80,
+   "width": 160,
+   "height": 270,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "blocking pool\n(spawn_blocking)\n\nup to 512\nthreads,\ncreated on\ndemand",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 396,
+   "text": "Tasks may run on any worker and move between them (work stealing), so tokio::spawn needs\nF: Future + Send + 'static. Blocking work belongs on the blocking pool, never on a worker.",
+   "fontSize": 14
+  }
+ ]
+}

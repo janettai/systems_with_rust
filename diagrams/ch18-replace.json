@@ -1,0 +1,182 @@
+{
+ "title": "Two ways to replace a file. Naive: create truncates the old contents immediately, then the new data is written slowly; a crash during the write leaves a partial file, which happened in 16 of 20 crashes. Atomic: write a temporary file, sync it, rename it over the original, sync the directory; a crash before the rename leaves the old version and after it the new one, never a partial file, in all 20 crashes",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Replacing config.dat: crash at any moment",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 50,
+   "text": "naive: File::create (truncates!), write 4 MiB, sync",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "rectangle",
+   "id": "n1",
+   "x": 40,
+   "y": 78,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "truncate",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n2",
+   "x": 160,
+   "y": 78,
+   "width": 380,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "write new data (crash here = partial file)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "n3",
+   "x": 540,
+   "y": 78,
+   "width": 80,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "sync",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "nr",
+   "x": 40,
+   "y": 128,
+   "text": "20 crashes: 16 TRUNCATED, 4 new version",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 40,
+   "y": 176,
+   "text": "atomic: write config.tmp, sync it, rename over config.dat, sync the directory",
+   "fontSize": 15,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "rectangle",
+   "id": "a1",
+   "x": 40,
+   "y": 204,
+   "width": 380,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "write config.tmp (config.dat untouched)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "a2",
+   "x": 420,
+   "y": 204,
+   "width": 90,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "sync",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "a3",
+   "x": 510,
+   "y": 204,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "rename",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "a4",
+   "x": 610,
+   "y": 204,
+   "width": 110,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "sync dir",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "o1",
+   "x": 40,
+   "y": 256,
+   "text": "crash before rename: old version, complete",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "o2",
+   "x": 470,
+   "y": 256,
+   "text": "after: new version, complete",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "ar",
+   "x": 40,
+   "y": 290,
+   "text": "20 crashes: 17 old version, 3 new version, never a partial file",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 330,
+   "text": "rename() replaces a directory entry in one step: readers see the old inode or the new one.\nSyncing the directory makes the rename itself survive a power loss.",
+   "fontSize": 14
+  }
+ ]
+}

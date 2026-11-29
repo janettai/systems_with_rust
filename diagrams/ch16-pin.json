@@ -1,0 +1,198 @@
+{
+ "title": "Left: after its first poll a future at address 0x1000 holds a buffer and a reference r pointing to that buffer. Right: if the future is moved by copying it to 0x2000, the copied r still points to 0x1000, the old location, and dangles. Pin promises the future won't move once polled, so Future::poll requires a pinned future",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Why futures must not move once polled: Pin",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 40,
+   "y": 40,
+   "text": "the future after its first poll, at address 0x1000",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "f1",
+   "x": 40,
+   "y": 78,
+   "width": 320,
+   "height": 110,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b1",
+   "x": 60,
+   "y": 98,
+   "width": 140,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "buf: [u8; 16]",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r1",
+   "x": 220,
+   "y": 98,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "r: &buf",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p1",
+   "x": 280,
+   "y": 138,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     -150,
+     20
+    ],
+    [
+     -150,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#15803d",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "ok",
+   "x": 60,
+   "y": 196,
+   "text": "r points at buf: fine",
+   "fontSize": 14,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 440,
+   "y": 40,
+   "text": "after a move (memcpy) to 0x2000",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "f2",
+   "x": 440,
+   "y": 78,
+   "width": 320,
+   "height": 110,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b2",
+   "x": 460,
+   "y": 98,
+   "width": 140,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "buf: [u8; 16]",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "r2",
+   "x": 620,
+   "y": 98,
+   "width": 140,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "r: still 0x1000",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "p2",
+   "x": 690,
+   "y": 98,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -26
+    ],
+    [
+     -490,
+     -26
+    ],
+    [
+     -490,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#ef4444",
+   "strokeStyle": "dashed",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "bad",
+   "x": 460,
+   "y": 196,
+   "text": "r points at the OLD location: dangling",
+   "fontSize": 14,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 240,
+   "text": "An async fn that holds a reference to its own local across an .await is self-referential.\nPin<&mut Self> promises the future stays put once polled, so Future::poll requires it;\nBox::pin and std::pin::pin! are how you make that promise.",
+   "fontSize": 14
+  }
+ ]
+}

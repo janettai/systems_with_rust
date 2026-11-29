@@ -1,0 +1,183 @@
+{
+ "title": "Stack frames for main, deeper(1), deeper(2) and deeper(3), each 64 bytes below the previous one, with the stack pointer at the bottom of the newest frame, free stack space below it, and a guard region at the end",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Each call pushes a frame; the stack grows down",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "hi",
+   "x": 80,
+   "y": 48,
+   "text": "higher addresses",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "fm",
+   "x": 80,
+   "y": 74,
+   "width": 300,
+   "height": 80,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "main's frame\non_stack at ...124b8",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f1",
+   "x": 80,
+   "y": 154,
+   "width": 300,
+   "height": 64,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "deeper(1)\nlocal at ...12474",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f2",
+   "x": 80,
+   "y": 218,
+   "width": 300,
+   "height": 64,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "deeper(2)\nlocal at ...12434",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f3",
+   "x": 80,
+   "y": 282,
+   "width": 300,
+   "height": 64,
+   "backgroundColor": "#ffd8a8",
+   "label": {
+    "text": "deeper(3)\nlocal at ...123f4",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "free",
+   "x": 80,
+   "y": 346,
+   "width": 300,
+   "height": 90,
+   "strokeStyle": "dashed",
+   "strokeColor": "#adb5bd",
+   "label": {
+    "text": "free stack space",
+    "fontSize": 15,
+    "strokeColor": "#757575"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "grd",
+   "x": 80,
+   "y": 436,
+   "width": 300,
+   "height": 44,
+   "backgroundColor": "#ffc9c9",
+   "label": {
+    "text": "guard: touching it = overflow",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "x": 80,
+   "y": 490,
+   "text": "lower addresses",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "grow",
+   "x": 44,
+   "y": 90,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     330
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575",
+   "label": {
+    "text": "grows",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "sp",
+   "x": 520,
+   "y": 346,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -140,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#b91c1c",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "spl",
+   "x": 530,
+   "y": 336,
+   "text": "stack pointer (sp)",
+   "fontSize": 15,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 420,
+   "y": 170,
+   "text": "each deeper() frame is\n0x40 = 64 bytes:\nreturn address, saved\nregisters, the local",
+   "fontSize": 15,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "ret",
+   "x": 420,
+   "y": 400,
+   "text": "returning pops a frame:\nsp moves back up,\nnothing is erased",
+   "fontSize": 15,
+   "strokeColor": "#343a40"
+  }
+ ]
+}

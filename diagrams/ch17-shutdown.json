@@ -1,0 +1,223 @@
+{
+ "title": "rkv's graceful shutdown: on SIGTERM or Ctrl-C the shutdown future resolves, the accept loop breaks and the listener is dropped, a watch channel tells every connection to stop, each connection finishes its current request and returns, the JoinSet is drained with a grace timeout that aborts stragglers, and the server returns its metrics and exits 0",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "rkv's graceful shutdown (serve_async)",
+   "fontSize": 22
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 40,
+   "y": 60,
+   "width": 220,
+   "height": 50,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "SIGTERM / Ctrl-C:\nshutdown future resolves",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 300,
+   "y": 60,
+   "width": 220,
+   "height": 50,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "break the accept loop;\ndrop the listener",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s3",
+   "x": 560,
+   "y": 60,
+   "width": 270,
+   "height": 50,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "stop_tx.send(true): a watch\nchannel tells every connection",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 560,
+   "y": 160,
+   "width": 270,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "each connection: finish the\nrequest in progress, reply,\nthen return at its select!",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s5",
+   "x": 300,
+   "y": 160,
+   "width": 220,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "drain the JoinSet, with\na shutdown_grace timeout\n(abort stragglers)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "s6",
+   "x": 40,
+   "y": 160,
+   "width": 220,
+   "height": 70,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "return Metrics;\nmain prints them, exit 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 260,
+   "y": 85,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 520,
+   "y": 85,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 695,
+   "y": 110,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 560,
+   "y": 195,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 300,
+   "y": 195,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -40,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "res",
+   "x": 40,
+   "y": 256,
+   "text": "Measured: idle client connected, SIGTERM -> \"shut down cleanly: Metrics { connections: 3,\nrequests: 2, errors: 0 }\" 96 ms later. New connections are refused; no reply is cut in half.",
+   "fontSize": 14
+  }
+ ]
+}

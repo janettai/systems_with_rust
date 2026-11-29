@@ -1,0 +1,326 @@
+{
+ "title": "Three stages. First, a directory entry a.txt points to an inode with one link. Second, a hard link b.txt adds a second name for the same inode, two links. Third, after the file is opened as fd 3 and both names are removed, the directory is empty but fd 3 still refers to the inode, which has zero links and one open reference and is freed only when fd 3 is closed",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "A name is a link to an inode; the data lives until nothing refers to it",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "h0",
+   "x": 40,
+   "y": 50,
+   "text": "1. fs::write(a)",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "dz0",
+   "x": 40,
+   "y": 80,
+   "width": 240,
+   "height": 100,
+   "backgroundColor": "#fff3bf",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "dl0",
+   "x": 50,
+   "y": 86,
+   "text": "directory",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "rectangle",
+   "id": "n00",
+   "x": 60,
+   "y": 112,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "a.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "na00",
+   "x": 110,
+   "y": 152,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     78
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "in0",
+   "x": 60,
+   "y": 230,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "inode 37107919\nlinks 1, open 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "h1",
+   "x": 330,
+   "y": 50,
+   "text": "2. fs::hard_link(a, b)",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "dz1",
+   "x": 330,
+   "y": 80,
+   "width": 240,
+   "height": 100,
+   "backgroundColor": "#fff3bf",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "dl1",
+   "x": 340,
+   "y": 86,
+   "text": "directory",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "rectangle",
+   "id": "n10",
+   "x": 350,
+   "y": 112,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "a.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "na10",
+   "x": 400,
+   "y": 152,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     78
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "n11",
+   "x": 460,
+   "y": 112,
+   "width": 100,
+   "height": 40,
+   "backgroundColor": "#ffffff",
+   "roughness": 0,
+   "label": {
+    "text": "b.txt",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "na11",
+   "x": 510,
+   "y": 152,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     78
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "in1",
+   "x": 350,
+   "y": 230,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "inode 37107919\nlinks 2, open 0",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "x": 620,
+   "y": 50,
+   "text": "3. File::open(a), then remove both",
+   "fontSize": 15,
+   "mono": true,
+   "strokeColor": "#1e40af"
+  },
+  {
+   "type": "rectangle",
+   "id": "dz2",
+   "x": 620,
+   "y": 80,
+   "width": 240,
+   "height": 100,
+   "backgroundColor": "#fff3bf",
+   "strokeColor": "#f59e0b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 40,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "dl2",
+   "x": 630,
+   "y": 86,
+   "text": "directory",
+   "fontSize": 14,
+   "strokeColor": "#b45309"
+  },
+  {
+   "type": "text",
+   "id": "empty2",
+   "x": 690,
+   "y": 122,
+   "text": "(empty)",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "fd2",
+   "x": 730,
+   "y": 186,
+   "width": 130,
+   "height": 34,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "fd 3 (process)",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fa2",
+   "x": 795,
+   "y": 220,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -55,
+     10
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#2563eb"
+  },
+  {
+   "type": "rectangle",
+   "id": "in2",
+   "x": 640,
+   "y": 230,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#ffd8a8",
+   "roundness": {
+    "type": 3
+   },
+   "label": {
+    "text": "inode 37107919\nlinks 0, open 1",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "note",
+   "x": 40,
+   "y": 330,
+   "text": "The kernel frees the inode and its data only when links = 0 and no descriptor refers to it.\nThat's why deleting a big log file a process still has open doesn't free any disk space.",
+   "fontSize": 15
+  }
+ ]
+}

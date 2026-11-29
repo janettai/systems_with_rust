@@ -1,0 +1,207 @@
+{
+ "title": "Top: the sender wrote three frames, SET lang=rust of 21 bytes, GET lang of 13 and DEL lang of 13, 47 bytes in all. Below: the receiver's reads returned 7, 30, 3 and 7 bytes, and none of the read boundaries line up with the message boundaries. A naive decoder that treats each read as a message gets four errors; a framed decoder that buffers and cuts at length prefixes recovers SET, GET and DEL",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Three messages in, one byte stream out, reads cut anywhere",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 60,
+   "y": 50,
+   "text": "what the sender wrote: three frames, 47 bytes",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "f0",
+   "x": 60,
+   "y": 76,
+   "width": 315,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "roughness": 0,
+   "label": {
+    "text": "SET lang=rust",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f1",
+   "x": 375,
+   "y": 76,
+   "width": 195,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "roughness": 0,
+   "label": {
+    "text": "GET lang",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "f2",
+   "x": 570,
+   "y": 76,
+   "width": 195,
+   "height": 40,
+   "backgroundColor": "#ffd8a8",
+   "roughness": 0,
+   "label": {
+    "text": "DEL lang",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 60,
+   "y": 140,
+   "text": "what the receiver's read() calls returned (7, 30, 3, 7 bytes)",
+   "fontSize": 15
+  },
+  {
+   "type": "rectangle",
+   "id": "c0",
+   "x": 60,
+   "y": 166,
+   "width": 105,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "7",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c1",
+   "x": 165,
+   "y": 166,
+   "width": 450,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "30",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c2",
+   "x": 615,
+   "y": 166,
+   "width": 45,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "3",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "c3",
+   "x": 660,
+   "y": 166,
+   "width": 105,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "roughness": 0,
+   "label": {
+    "text": "7",
+    "fontSize": 14,
+    "mono": true
+   }
+  },
+  {
+   "type": "line",
+   "id": "b0",
+   "x": 375,
+   "y": 70,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     142
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "line",
+   "id": "b1",
+   "x": 570,
+   "y": 70,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     142
+    ]
+   ],
+   "strokeColor": "#ef4444",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 60,
+   "y": 226,
+   "text": "naive (one read = one message): 4 reads, 4 errors\n   \"message truncated\", \"unknown tag 110\", ...",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 60,
+   "y": 282,
+   "text": "framed (buffer, then cut at the length prefixes): SET, GET, DEL",
+   "fontSize": 14,
+   "mono": true,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "x": 60,
+   "y": 320,
+   "text": "red lines: message boundaries. No read() lines up with them.",
+   "fontSize": 14,
+   "strokeColor": "#757575"
+  }
+ ]
+}

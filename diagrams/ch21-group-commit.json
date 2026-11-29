@@ -1,0 +1,240 @@
+{
+ "title": "Three timelines of fsyncs, each about 3.7 milliseconds. Syncing every write makes one write durable per fsync: 300 writes per second regardless of clients. The first group commit design let writers call write during a sync, but APFS stalls those writes, so each fsync covered only about six writes: 1,400 per second with 64 clients. The batched design has writers append only to memory while the leader does one write and one fsync for the whole batch, covering about 32 writes per fsync: 8,200 per second with 64 clients.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 0,
+   "text": "Three ways to make writes durable (each box is 1 fsync \u2248 3.7 ms)",
+   "fontSize": 22
+  },
+  {
+   "type": "text",
+   "id": "l70",
+   "x": 40,
+   "y": 74,
+   "text": "sync every write",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "s70",
+   "x": 40,
+   "y": 96,
+   "text": "300 writes/s, any number of clients",
+   "fontSize": 13,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b70_0",
+   "x": 300,
+   "y": 70,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "w1 sync",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b70_1",
+   "x": 420,
+   "y": 70,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "w2 sync",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b70_2",
+   "x": 540,
+   "y": 70,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "w3 sync",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b70_3",
+   "x": 660,
+   "y": 70,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#ffc9c9",
+   "roughness": 0,
+   "label": {
+    "text": "w4 sync",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "text",
+   "id": "l160",
+   "x": 40,
+   "y": 164,
+   "text": "group commit, first try",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "s160",
+   "x": 40,
+   "y": 186,
+   "text": "writers call write() during a sync:\nAPFS stalls them, holding the lock",
+   "fontSize": 13,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b160_0",
+   "x": 300,
+   "y": 160,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "sync {w1..w6}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b160_1",
+   "x": 420,
+   "y": 160,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "sync {w7..w12}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b160_2",
+   "x": 540,
+   "y": 160,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "sync {\u20266}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b160_3",
+   "x": 660,
+   "y": 160,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#fff3bf",
+   "roughness": 0,
+   "label": {
+    "text": "sync {\u20266}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "text",
+   "id": "l250",
+   "x": 40,
+   "y": 254,
+   "text": "group commit, batched",
+   "fontSize": 15
+  },
+  {
+   "type": "text",
+   "id": "s250",
+   "x": 40,
+   "y": 276,
+   "text": "writers only append to memory;\nthe leader does one write + one sync",
+   "fontSize": 13,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "b250_0",
+   "x": 300,
+   "y": 250,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "sync {32}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b250_1",
+   "x": 420,
+   "y": 250,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "sync {32}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b250_2",
+   "x": 540,
+   "y": 250,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "sync {32}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "b250_3",
+   "x": 660,
+   "y": 250,
+   "width": 120,
+   "height": 40,
+   "backgroundColor": "#d3f9d8",
+   "roughness": 0,
+   "label": {
+    "text": "sync {32}",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "text",
+   "id": "n",
+   "x": 300,
+   "y": 320,
+   "text": "64 clients:  per-write 300/s   \u00b7   first try 1,400/s   \u00b7   batched 8,200/s",
+   "fontSize": 15
+  }
+ ]
+}
